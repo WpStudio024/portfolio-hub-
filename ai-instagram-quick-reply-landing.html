@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پاسخگوی سریع دایرکت اینستاگرام</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#1A1420;
+    --bg-1:#241A2C;
+    --bg-2:#2E2138;
+    --rose:#E85D75;
+    --mint:#6FCF97;
+    --text-0:#F5F0F2;
+    --text-1:#A79AB0;
+    --line: rgba(245,240,242,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(26,20,32,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; }
+  .logo span{ color:var(--rose); }
+  nav a.cta{ background:var(--rose); color:#fff; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+
+  .hero{ padding:92px 0 68px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--mint); font-weight:700; border:1px solid rgba(111,207,151,0.3); background:rgba(111,207,151,0.08); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--mint); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1{ font-size:clamp(2.1rem,4.2vw,3.3rem); font-weight:800; line-height:1.34; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--rose); }
+  .hero p.lead{ font-size:1.08rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--rose); color:#fff; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  .dmbox{ background:var(--bg-1); border:1px solid var(--line); border-radius:22px; padding:22px; box-shadow:0 30px 60px rgba(0,0,0,0.5); }
+  .dm-head{ display:flex; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:14px; }
+  .dm-head .av{ width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, var(--rose), var(--mint)); }
+  .dm-head .name{ font-weight:700; font-size:0.92rem; }
+  .msgs{ display:flex; flex-direction:column; gap:10px; }
+  .msg{ max-width:80%; padding:10px 14px; border-radius:14px; font-size:0.86rem; opacity:0; transform:translateY(8px); animation:rise .5s ease forwards; }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .msg.in{ align-self:flex-start; background:var(--bg-2); border-bottom-left-radius:4px; }
+  .msg.out{ align-self:flex-end; background:rgba(232,93,117,0.18); border-bottom-right-radius:4px; }
+  .escalate-chip{ align-self:flex-end; font-size:0.75rem; background:rgba(111,207,151,0.14); color:var(--mint); padding:6px 12px; border-radius:100px; opacity:0; animation:rise .5s ease forwards; animation-delay:1.8s; }
+
+  section{ padding:82px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--rose); margin-bottom:12px; }
+  h2{ font-size:clamp(1.55rem,2.8vw,2.15rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:46px; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .card h3{ font-size:1rem; margin-bottom:14px; }
+  .card.problem h3{ color:#D98A6B; }
+  .card.solution h3{ color:var(--mint); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.92rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#D98A6B; font-size:0.76rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--mint); font-size:0.76rem; top:3px; }
+
+  .process{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .step .num{ font-size:2.4rem; font-weight:800; color:transparent; -webkit-text-stroke:1.5px rgba(245,240,242,0.22); display:block; margin-bottom:14px; }
+  .step h3{ font-size:1rem; margin-bottom:10px; }
+  .step p{ color:var(--text-1); font-size:0.88rem; }
+
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .feat .icon{ width:36px; height:36px; border-radius:9px; background:rgba(232,93,117,0.13); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feat h3{ font-size:0.94rem; margin-bottom:8px; }
+  .feat p{ color:var(--text-1); font-size:0.85rem; }
+
+  .value-note{ background:var(--bg-2); border:1px solid rgba(111,207,151,0.2); border-radius:16px; padding:22px 26px; margin-top:36px; font-size:0.9rem; color:var(--text-1); }
+  .value-note b{ color:var(--text-0); }
+
+  .cta-band{ background:linear-gradient(135deg,var(--bg-2),var(--bg-1)); border:1px solid var(--line); border-radius:24px; padding:52px 44px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 26px; }
+  footer{ padding:32px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    .process{ grid-template-columns:1fr; }
+    .features{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ .msg, .escalate-chip{ animation:none; opacity:1; transform:none; } .eyebrow .dot{ animation:none; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">دایرکت<span>سریع</span></div>
+    <a class="cta" href="#contact">دریافت دمو رایگان</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> راه‌اندازی سریع و کم‌هزینه</div>
+      <h1>یک پاسخ گرم و سریع،<br><em>برای هر دایرکتی که می‌رسه.</em></h1>
+      <p class="lead">ربات ساده‌ای که با لحن دوستانه و ایموجی مناسب به دایرکت‌ها جواب می‌ده، و برای سوالات دقیق قیمت یا موجودی، مشتری رو به خودتون ارجاع می‌ده — بدون نیاز به اتصال پیچیده به فروشگاه.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برای پیجم بسازینش</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+
+    <div class="dmbox">
+      <div class="dm-head"><div class="av"></div><div class="name">پاسخگوی پیج</div></div>
+      <div class="msgs">
+        <div class="msg in" style="animation-delay:.2s">سلام وقت بخیر، قیمت این کیف چقدره؟</div>
+        <div class="msg out" style="animation-delay:.8s">سلام عزیزم 🌸 برای قیمت دقیق و موجودی، همکار پشتیبانی به‌زودی پیگیری می‌کنه!</div>
+        <div class="escalate-chip">👤 برای پیگیری به پشتیبانی ارجاع شد</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>گاهی فقط یک «سلام، جواب سریع» کافیه</h2>
+    <p class="section-lead">همه‌ی فروشگاه‌ها به یک سیستم پیچیده نیاز ندارن؛ خیلی‌وقت‌ها فقط یک پاسخ فوری و گرم کافیه تا مشتری منتظر نمونه.</p>
+    <div class="split">
+      <div class="card problem">
+        <h3>بدون پاسخگوی خودکار</h3>
+        <ul>
+          <li>دایرکت‌ها ساعت‌ها بدون هیچ جوابی می‌مونن</li>
+          <li>مشتری حس می‌کنه پیجش رها شده</li>
+          <li>حتی یک «سلام، الان می‌رسیم بهتون» هم داده نمی‌شه</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <h3>با پاسخگوی سریع دایرکت</h3>
+        <ul>
+          <li>پاسخ فوری و گرم، همون لحظه</li>
+          <li>سوالات دقیق قیمت/موجودی، خودکار به شما ارجاع می‌شه</li>
+          <li>مشتری حس می‌کنه دیده شده، حتی قبل از پاسخ نهایی شما</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">فرآیند کار</div>
+    <h2>ساده و سریع، بدون پیچیدگی اضافه</h2>
+    <p class="section-lead">سه مرحله، بدون نیاز به اتصال به سیستم فروشگاه.</p>
+    <div class="process">
+      <div class="step"><span class="num">۰۱</span><h3>پیام می‌رسه</h3><p>دایرکت جدید از اینستاگرام دریافت می‌شه.</p></div>
+      <div class="step"><span class="num">۰۲</span><h3>پاسخ گرم می‌ده</h3><p>با لحن دوستانه و مناسب فضای پیج جواب می‌ده.</p></div>
+      <div class="step"><span class="num">۰۳</span><h3>در صورت نیاز ارجاع می‌ده</h3><p>سوالات دقیق مستقیم برای پیگیری شما علامت می‌خوره.</p></div>
+    </div>
+    <div class="value-note">
+      <b>چرا این نسخه؟</b> اگه فروشگاهتون کاتالوگ کوچیکی داره یا نمی‌خواید به API فروشگاهتون وصل بشید، این نسخه سریع‌تر و ارزون‌تر از نسخه‌ی متصل به موجودی زنده راه‌اندازی می‌شه.
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>مناسب شروع سریع برای هر پیج فروشگاهی</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">💬</div><h3>لحن گرم و طبیعی</h3><p>پاسخ‌ها با ایموجی و لحن مناسب فضای اینستاگرام.</p></div>
+      <div class="feat"><div class="icon">🙋</div><h3>ارجاع هوشمند</h3><p>سوالات دقیق قیمت/موجودی خودکار به شما علامت می‌خوره.</p></div>
+      <div class="feat"><div class="icon">⚡</div><h3>راه‌اندازی سریع</h3><p>بدون نیاز به اتصال پیچیده به سیستم فروشگاه.</p></div>
+      <div class="feat"><div class="icon">🔁</div><h3>بدون حلقه‌ی پاسخ</h3><p>تشخیص هوشمند پیام‌های خود پیج، جلوگیری از پاسخ به خودش.</p></div>
+      <div class="feat"><div class="icon">💰</div><h3>هزینه‌ی پایین</h3><p>ساده‌تر از نسخه‌ی متصل به موجودی، یعنی هزینه‌ی کمتر.</p></div>
+      <div class="feat"><div class="icon">📈</div><h3>قابل ارتقا</h3><p>هروقت خواستید، می‌شه بعداً به موجودی زنده هم وصلش کرد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>بیایید یکی برای پیج شما بسازیم</h2>
+      <p>یک دمو کوتاه آماده می‌کنم تا خودتون ببینید چطور کار می‌کنه — راه‌اندازی همین امروز ممکنه.</p>
+      <a class="btn-primary" href="#">پیام در تلگرام</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ساخته‌شده با n8n و هوش مصنوعی — پاسخگوی سریع دایرکت اینستاگرام</div></footer>
+
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

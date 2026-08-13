@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تبدیل کامنت اینستاگرام به لید واقعی</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#120E1A;
+    --bg-1:#1C1628;
+    --bg-2:#261F35;
+    --violet:#8B5CF6;
+    --lime:#A3E635;
+    --text-0:#F3F0F7;
+    --text-1:#9D93AE;
+    --line: rgba(243,240,247,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(18,14,26,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; }
+  .logo span{ color:var(--lime); }
+  nav a.cta{ background:var(--lime); color:#161f06; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+
+  .hero{ padding:92px 0 68px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--violet); font-weight:700; border:1px solid rgba(139,92,246,0.35); background:rgba(139,92,246,0.1); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--violet); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1{ font-size:clamp(2.1rem,4.2vw,3.3rem); font-weight:800; line-height:1.34; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--lime); }
+  .hero p.lead{ font-size:1.08rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--lime); color:#161f06; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  /* ---- FLOW CARD ---- */
+  .flowbox{ display:flex; flex-direction:column; gap:14px; }
+  .fcard{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:16px 18px; opacity:0; transform:translateY(10px); animation:rise .5s ease forwards; box-shadow:0 16px 34px rgba(0,0,0,0.35); }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .fcard .label{ font-size:0.7rem; color:var(--text-1); margin-bottom:6px; }
+  .fcard .content{ font-size:0.88rem; }
+  .fcard.comment{ border-color:rgba(139,92,246,0.3); }
+  .fcard.public{ border-color:rgba(255,255,255,0.1); margin-right:24px; }
+  .fcard.dm{ border-color:rgba(163,230,53,0.3); margin-right:24px; }
+  .fcard.lead{ text-align:center; background:rgba(163,230,53,0.1); border-color:rgba(163,230,53,0.35); color:var(--lime); font-weight:700; font-size:0.82rem; }
+  .arrow{ text-align:center; color:var(--text-1); font-size:0.8rem; opacity:0; animation:rise .5s ease forwards; }
+
+  section{ padding:82px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--violet); margin-bottom:12px; }
+  h2{ font-size:clamp(1.55rem,2.8vw,2.15rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:46px; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .card h3{ font-size:1rem; margin-bottom:14px; }
+  .card.problem h3{ color:#D98A6B; }
+  .card.solution h3{ color:var(--lime); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.92rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#D98A6B; font-size:0.76rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--lime); font-size:0.76rem; top:3px; }
+
+  .process{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .step .num{ font-size:2.4rem; font-weight:800; color:transparent; -webkit-text-stroke:1.5px rgba(243,240,247,0.22); display:block; margin-bottom:14px; }
+  .step h3{ font-size:1rem; margin-bottom:10px; }
+  .step p{ color:var(--text-1); font-size:0.88rem; }
+
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .feat .icon{ width:36px; height:36px; border-radius:9px; background:rgba(139,92,246,0.15); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feat h3{ font-size:0.94rem; margin-bottom:8px; }
+  .feat p{ color:var(--text-1); font-size:0.85rem; }
+
+  .cta-band{ background:linear-gradient(135deg,var(--bg-2),var(--bg-1)); border:1px solid var(--line); border-radius:24px; padding:52px 44px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 26px; }
+  footer{ padding:32px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    .process{ grid-template-columns:1fr; }
+    .features{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ .fcard, .arrow{ animation:none; opacity:1; transform:none; } .eyebrow .dot{ animation:none; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">کامنت<span>به‌لید</span></div>
+    <a class="cta" href="#contact">دریافت دمو رایگان</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> خودکار روی هر پست جدید</div>
+      <h1>هر کامنت «قیمتش چنده؟»،<br><em>می‌تونه یک لید واقعی باشه.</em></h1>
+      <p class="lead">سیستمی که کامنت‌های زیر پست رو می‌خونه، به‌صورت عمومی و مودبانه جواب می‌ده، جزئیات واقعی رو خصوصی دایرکت می‌کنه، و اسپم‌ها رو خودکار پاک نگه می‌داره — همه بدون دخالت دستی.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برای پیجم بسازینش</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+
+    <div class="flowbox">
+      <div class="fcard comment" style="animation-delay:.2s">
+        <div class="label">کامنت زیر پست</div>
+        <div class="content">💬 «سلام، قیمت این ست چنده؟»</div>
+      </div>
+      <div class="arrow" style="animation-delay:.6s">↓ طبقه‌بندی خودکار: سوال قیمت</div>
+      <div class="fcard public" style="animation-delay:1s">
+        <div class="label">پاسخ عمومی زیر همون کامنت</div>
+        <div class="content">🌸 «جزئیات رو براتون دایرکت فرستادم»</div>
+      </div>
+      <div class="fcard dm" style="animation-delay:1.4s">
+        <div class="label">پیام خصوصی (دایرکت)</div>
+        <div class="content">🔗 لینک قیمت و موجودی کامل</div>
+      </div>
+      <div class="fcard lead" style="animation-delay:1.8s">✅ به‌عنوان لید در دفتر ثبت شد</div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>پیج پرتعامل، یعنی صدها کامنت که هیچ‌کدوم پیگیری نمی‌شن</h2>
+    <p class="section-lead">بخش زیادی از مشتری‌های بالقوه، همون زیر پست کامنت می‌ذارن و هیچ‌وقت وارد گفتگوی خصوصی نمی‌شن.</p>
+    <div class="split">
+      <div class="card problem">
+        <h3>بدون تبدیل خودکار</h3>
+        <ul>
+          <li>کامنت‌های سوال قیمت، معمولاً بی‌پاسخ می‌مونن</li>
+          <li>هیچ‌کس این کامنت‌ها رو به مکالمه‌ی خصوصی نمی‌کشونه</li>
+          <li>کامنت‌های اسپم زیر پست‌ها ظاهر پیج رو خراب می‌کنن</li>
+          <li>هیچ آرشیوی از این سرنخ‌ها ثبت نمی‌شه</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <h3>با تبدیل خودکار کامنت به لید</h3>
+        <ul>
+          <li>هر سوال قیمت/موجودی، فوری و خودکار پاسخ می‌گیره</li>
+          <li>کاربر به دایرکت (فضای فروش واقعی) هدایت می‌شه</li>
+          <li>اسپم‌ها خودکار پاک می‌شن</li>
+          <li>هر لید در یک دفتر مرکزی ثبت می‌شه</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">فرآیند کار</div>
+    <h2>از یک کامنت ساده تا یک لید ثبت‌شده</h2>
+    <p class="section-lead">چهار مرحله‌ای که کاملاً خودکار طی می‌شه.</p>
+    <div class="process">
+      <div class="step"><span class="num">۰۱</span><h3>می‌خونه و می‌فهمه</h3><p>هر کامنت جدید رو به سوال قیمت، موجودی، اسپم یا عمومی طبقه‌بندی می‌کنه.</p></div>
+      <div class="step"><span class="num">۰۲</span><h3>عمومی پاسخ می‌ده</h3><p>زیر همون کامنت یک جواب کوتاه و مودبانه می‌ذاره.</p></div>
+      <div class="step"><span class="num">۰۳</span><h3>خصوصی می‌فرسته و ثبت می‌کنه</h3><p>جزئیات واقعی رو دایرکت می‌کنه و به‌عنوان لید ثبت می‌کنه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>همون تکنیکی که پیج‌های بزرگ استفاده می‌کنن</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">🏷️</div><h3>طبقه‌بندی خودکار</h3><p>تشخیص سوال قیمت، موجودی، اسپم یا کامنت عمومی.</p></div>
+      <div class="feat"><div class="icon">💬</div><h3>پاسخ دوگانه</h3><p>عمومی برای اعتمادسازی، خصوصی برای جزئیات واقعی.</p></div>
+      <div class="feat"><div class="icon">🧹</div><h3>پاک‌سازی خودکار</h3><p>کامنت‌های اسپم خودکار پنهان می‌شن.</p></div>
+      <div class="feat"><div class="icon">📇</div><h3>ثبت خودکار لید</h3><p>هر کاربر علاقه‌مند در یک دفتر مرکزی ثبت می‌شه.</p></div>
+      <div class="feat"><div class="icon">⚡</div><h3>واکنش آنی</h3><p>روی هر پست جدید، بدون محدودیت تعداد.</p></div>
+      <div class="feat"><div class="icon">💰</div><h3>هزینه‌ی پایین</h3><p>طراحی بهینه برای مصرف کم در حجم بالای کامنت.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>بیایید یکی برای پیج شما بسازیم</h2>
+      <p>یک دمو کوتاه آماده می‌کنم تا خودتون ببینید چطور کامنت‌ها به لید واقعی تبدیل می‌شن.</p>
+      <a class="btn-primary" href="#">پیام در تلگرام</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ساخته‌شده با n8n و هوش مصنوعی — تبدیل کامنت به لید</div></footer>
+
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

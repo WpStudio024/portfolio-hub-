@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>n8nova | نمونه‌کارهای اتوماسیون هوش مصنوعی</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#111318; --bg-1:#191C23; --bg-2:#22252E;
+    --accent:#E8B554; --text-0:#F2F1EC; --text-1:#9099A8; --line: rgba(242,241,236,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  header{ padding:72px 0 40px; text-align:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--accent); font-weight:700; border:1px solid rgba(232,181,84,0.3); background:rgba(232,181,84,0.08); padding:6px 14px; border-radius:100px; margin-bottom:20px; }
+  h1{ font-size:clamp(1.9rem,3.8vw,2.8rem); font-weight:800; letter-spacing:-0.01em; margin-bottom:16px; }
+  h1 span{ color:var(--accent); }
+  header p{ color:var(--text-1); max-width:600px; margin:0 auto; font-size:1.02rem; }
+
+  .filters{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:32px 0 0; }
+  .filter-btn{ background:var(--bg-1); border:1px solid var(--line); color:var(--text-1); padding:8px 16px; border-radius:100px; font-size:0.82rem; font-weight:600; cursor:pointer; transition:.15s; }
+  .filter-btn.active, .filter-btn:hover{ background:var(--accent); color:#1A1207; border-color:var(--accent); }
+
+  .cat-title{ font-size:0.82rem; font-weight:700; color:var(--accent); margin:44px 0 16px; padding-top:8px; }
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .product-card{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; text-decoration:none; color:var(--text-0); display:flex; flex-direction:column; gap:10px; transition:.2s; }
+  .product-card:hover{ transform:translateY(-3px); border-color:rgba(232,181,84,0.35); box-shadow:0 16px 34px rgba(0,0,0,0.35); }
+  .product-card .icon{ font-size:1.6rem; }
+  .product-card h3{ font-size:0.98rem; font-weight:700; }
+  .product-card p{ color:var(--text-1); font-size:0.82rem; flex-grow:1; }
+
+  footer{ text-align:center; padding:50px 0 60px; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); margin-top:60px; }
+  .brand-mark{ font-size:1.3rem; font-weight:800; margin-bottom:6px; }
+  .brand-mark span{ color:var(--accent); }
+  .contact-row{ display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+  .contact-item{ display:flex; align-items:center; gap:8px; color:var(--text-0); text-decoration:none; font-size:0.88rem; background:var(--bg-1); border:1px solid var(--line); padding:10px 18px; border-radius:100px; transition:.15s; }
+  .contact-item:hover{ border-color:var(--accent); color:var(--accent); }
+
+  @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+  @media (min-width:861px) and (max-width:1080px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand-mark">n8<span>nova</span></div>
+  <div class="eyebrow">نمونه‌کارهای آماده — ۲۴+ محصول</div>
+  <h1>یک دستیار هوشمند برای <span>هر کسب‌وکار</span></h1>
+  <p>روی هر کارت کلیک کنید تا صفحه‌ی معرفی و دموی کامل همون محصول رو ببینید.</p>
+  <div class="filters">
+    <button class="filter-btn active" data-f="all">همه</button>
+    <button class="filter-btn" data-f="sales">فروش و لید</button>
+    <button class="filter-btn" data-f="booking">نوبت‌دهی و رزرو</button>
+    <button class="filter-btn" data-f="pro">حرفه‌ای/حساس</button>
+    <button class="filter-btn" data-f="content">محتوا و شبکه‌های اجتماعی</button>
+    <button class="filter-btn" data-f="internal">ابزار داخلی و سازمانی</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid" id="grid">
+
+    <a class="product-card" data-cat="sales" href="ai-sales-assistant-landing.html"><div class="icon">💬</div><h3>AI Sales Assistant</h3><p>دستیار فروش عمومی برای هر کسب‌وکار.</p></a>
+    <a class="product-card" data-cat="sales" href="ai-realtor-landing.html"><div class="icon">🏠</div><h3>AI Realtor</h3><p>تطبیق نیاز مشتری با ملک و رزرو بازدید.</p></a>
+    <a class="product-card" data-cat="sales" href="ai-car-dealership-landing.html"><div class="icon">🚗</div><h3>AI Car Dealership</h3><p>تطبیق بودجه با موجودی و رزرو تست‌درایو.</p></a>
+    <a class="product-card" data-cat="sales" href="ai-company-chatbot-landing.html"><div class="icon">🌐</div><h3>چت‌بات سایت شرکتی</h3><p>ویجت چت هوشمند برای هر وبسایت.</p></a>
+
+    <a class="product-card" data-cat="booking" href="ai-restaurant-landing.html"><div class="icon">🍽️</div><h3>AI Restaurant</h3><p>سفارش‌گیری با دکمه یا پیام آزاد.</p></a>
+    <a class="product-card" data-cat="booking" href="ai-salon-landing.html"><div class="icon">💇</div><h3>AI Salon</h3><p>نوبت‌دهی آرایشگاه/سالن زیبایی.</p></a>
+    <a class="product-card" data-cat="booking" href="ai-dojo-landing.html"><div class="icon">🥋</div><h3>AI Dojo Manager</h3><p>ثبت‌نام و شهریه باشگاه ورزشی.</p></a>
+    <a class="product-card" data-cat="booking" href="ai-teacher-landing.html"><div class="icon">🎓</div><h3>AI Teacher/Institute</h3><p>مشاوره دوره، ثبت‌نام، یادآوری کلاس.</p></a>
+
+    <a class="product-card" data-cat="pro" href="ai-clinic-landing.html"><div class="icon">🩺</div><h3>AI Clinic</h3><p>نوبت‌دهی کلینیک با تشخیص اورژانس.</p></a>
+    <a class="product-card" data-cat="pro" href="ai-lawyer-landing.html"><div class="icon">⚖️</div><h3>AI Lawyer</h3><p>پذیرش اولیه دفتر وکالت، بدون نظر حقوقی.</p></a>
+    <a class="product-card" data-cat="pro" href="ai-hr-landing.html"><div class="icon">🧑‍💼</div><h3>AI HR</h3><p>غربالگری متقاضی و تایید مرخصی.</p></a>
+    <a class="product-card" data-cat="pro" href="ai-therapist-landing.html"><div class="icon">🔒</div><h3>AI Therapist Booking</h3><p>هماهنگی و دریافت هزینه مشاوره تلفنی.</p></a>
+
+    <a class="product-card" data-cat="content" href="ai-instagram-dm-responder-landing.html"><div class="icon">📩</div><h3>پاسخگوی دایرکت (RAG)</h3><p>پاسخ خودکار متصل به موجودی زنده.</p></a>
+    <a class="product-card" data-cat="content" href="ai-instagram-quick-reply-landing.html"><div class="icon">💬</div><h3>پاسخگوی سریع دایرکت</h3><p>نسخه‌ی ساده و کم‌هزینه‌ی پاسخ‌دهی.</p></a>
+    <a class="product-card" data-cat="content" href="ai-instagram-comment-to-lead-landing.html"><div class="icon">🏷️</div><h3>تبدیل کامنت به لید</h3><p>کامنت‌ها رو به دایرکت و لید تبدیل می‌کنه.</p></a>
+    <a class="product-card" data-cat="content" href="ai-instagram-reputation-guard-landing.html"><div class="icon">🚨</div><h3>نگهبان اعتبار پیج</h3><p>هشدار فوری برای شکایت/بحران.</p></a>
+    <a class="product-card" data-cat="content" href="ai-news-linkedin-landing.html"><div class="icon">📰</div><h3>انتشار خودکار لینکدین</h3><p>اخبار روز رو به پست حرفه‌ای تبدیل می‌کنه.</p></a>
+    <a class="product-card" data-cat="content" href="creator-content-engine-landing.html"><div class="icon">🎬</div><h3>موتور تولید محتوا</h3><p>از یک ویدیو، چند پست چندپلتفرمی.</p></a>
+    <a class="product-card" data-cat="content" href="ai-telegram-support-order-landing.html"><div class="icon">🔀</div><h3>پشتیبان تلگرامی و سفارش</h3><p>تفکیک خودکار سفارش از سوال عمومی.</p></a>
+
+    <a class="product-card" data-cat="internal" href="ai-smart-service-desk-landing.html"><div class="icon">🎫</div><h3>میز خدمت هوشمند</h3><p>تیکتینگ و مسیریابی خودکار بین بخش‌ها.</p></a>
+    <a class="product-card" data-cat="internal" href="csv-to-excel-landing.html"><div class="icon">📊</div><h3>تبدیل CSV به اکسل</h3><p>تمیزکاری و فرمت‌بندی خودکار داده.</p></a>
+    <a class="product-card" data-cat="internal" href="ai-language-partner-landing.html"><div class="icon">🗣️</div><h3>شریک مکالمه زبان</h3><p>تمرین مکالمه با اصلاح محترمانه.</p></a>
+    <a class="product-card" data-cat="internal" href="crypto-dca-bot-landing.html"><div class="icon">🪙</div><h3>ربات خرید پله‌ای (DCA)</h3><p>خرید خودکار هفتگی ارز دیجیتال.</p></a>
+    <a class="product-card" data-cat="internal" href="crypto-portfolio-aggregator-landing.html"><div class="icon">📈</div><h3>تجمیع پرتفوی ارز دیجیتال</h3><p>گزارش روزانه از چند صرافی.</p></a>
+    <a class="product-card" data-cat="internal" href="crypto-signal-bot-landing.html"><div class="icon">🔔</div><h3>ربات سیگنال تکنیکال</h3><p>هشدار RSI و میانگین متحرک.</p></a>
+
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="brand-mark">n8<span>nova</span></div>
+  <div>تمام دموها با n8n و هوش مصنوعی ساخته شدن — برای نسخه‌ی اختصاصی کسب‌وکار خودتون تماس بگیرید.</div>
+  <div class="contact-row">
+    <a class="contact-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="contact-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="contact-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.product-card');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.f;
+      cards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

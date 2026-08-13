@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ربات سیگنال تکنیکال ارز دیجیتال</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#0C1512;
+    --bg-1:#131F1A;
+    --bg-2:#1B2922;
+    --green:#3DDC84;
+    --red:#E4573D;
+    --text-0:#EAF2ED;
+    --text-1:#7E9188;
+    --line: rgba(234,242,237,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+  nav{ position:sticky; top:0; z-index:50; background:rgba(12,21,18,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; } .logo span{ color:var(--green); }
+  nav a.cta{ background:var(--green); color:#07170F; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+  .hero{ padding:92px 0 68px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--green); font-weight:700; border:1px solid rgba(61,220,132,0.3); background:rgba(61,220,132,0.08); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--green); animation:pulse 1.4s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+  h1{ font-size:clamp(2.1rem,4.2vw,3.3rem); font-weight:800; line-height:1.34; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--green); }
+  .hero p.lead{ font-size:1.08rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--green); color:#07170F; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  .signalbox{ background:var(--bg-1); border:1px solid var(--line); border-radius:22px; padding:24px; box-shadow:0 30px 60px rgba(0,0,0,0.4); }
+  .sig-head{ font-size:0.82rem; color:var(--text-1); margin-bottom:16px; }
+  .sig-card{ background:var(--bg-2); border-radius:14px; padding:16px; }
+  .sig-card .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .sig-tag{ font-size:0.72rem; font-weight:800; padding:4px 10px; border-radius:100px; }
+  .sig-tag.buy{ background:rgba(61,220,132,0.16); color:var(--green); }
+  .metric-row{ display:flex; justify-content:space-between; font-size:0.8rem; padding:5px 0; color:var(--text-1); }
+  .metric-row b{ color:var(--text-0); }
+  .disclaimer-chip{ margin-top:12px; font-size:0.72rem; color:var(--text-1); background:var(--bg-0); border-radius:10px; padding:8px 10px; }
+
+  section{ padding:82px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--green); margin-bottom:12px; }
+  h2{ font-size:clamp(1.55rem,2.8vw,2.15rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:46px; }
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .card h3{ font-size:1rem; margin-bottom:14px; }
+  .card.problem h3{ color:var(--red); } .card.solution h3{ color:var(--green); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.92rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:var(--red); font-size:0.76rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--green); font-size:0.76rem; top:3px; }
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .feat .icon{ width:36px; height:36px; border-radius:9px; background:rgba(61,220,132,0.13); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feat h3{ font-size:0.94rem; margin-bottom:8px; } .feat p{ color:var(--text-1); font-size:0.85rem; }
+  .disclaimer{ background:var(--bg-2); border:1px solid var(--line); border-radius:14px; padding:18px 22px; margin-top:32px; font-size:0.85rem; color:var(--text-1); }
+  .cta-band{ background:linear-gradient(135deg,var(--bg-2),var(--bg-1)); border:1px solid var(--line); border-radius:24px; padding:52px 44px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 26px; }
+  footer{ padding:32px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+  @media (max-width:860px){ .hero-grid,.split,.features{ grid-template-columns:1fr; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo">سیگنال<span>هوشمند</span></div><a class="cta" href="#contact">دریافت دمو رایگان</a></div></nav>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> رصد بازار هر ۱۵ دقیقه</div>
+      <h1>نمی‌تونی ۲۴ ساعته<br><em>چارت رو نگاه کنی — نیازی هم نیست.</em></h1>
+      <p class="lead">ربات خودش بازار رو رصد می‌کنه، اندیکاتورهای RSI و میانگین متحرک رو حساب می‌کنه، و فقط وقتی سیگنال معناداری پیدا شد بهتون خبر می‌ده — بدون اعلان‌های الکی.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برام راه‌اندازیش کنید</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+    <div class="signalbox">
+      <div class="sig-head">آخرین سیگنال دریافتی</div>
+      <div class="sig-card">
+        <div class="top"><b>BTCUSDT</b><span class="sig-tag buy">BUY</span></div>
+        <div class="metric-row"><span>دلیل</span><b>RSI اشباع فروش (۲۸.۴)</b></div>
+        <div class="metric-row"><span>قیمت فعلی</span><b>۶۳,۸۰۰</b></div>
+        <div class="metric-row"><span>MA7 / MA25</span><b>۶۴,۱۰۰ / ۶۵,۲۰۰</b></div>
+        <div class="disclaimer-chip">⚠️ صرفاً تحلیل تکنیکال خودکار، تصمیم معامله با خودتونه.</div>
+      </div>
+    </div>
+  </div>
+</header>
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>لحظه‌ی مناسب، معمولاً وقتی می‌رسه که پای چارت نیستی</h2>
+    <p class="section-lead">رصد دستی بازار هر چند دقیقه، عملاً غیرممکنه.</p>
+    <div class="split">
+      <div class="card problem"><h3>بدون ربات سیگنال</h3><ul><li>لحظه‌های مهم بازار رو از دست می‌دی</li><li>چک کردن مداوم چارت، وقت و انرژی می‌گیره</li><li>تصمیم احساسی جای تحلیل رو می‌گیره</li></ul></div>
+      <div class="card solution"><h3>با ربات سیگنال</h3><ul><li>رصد مداوم، بدون خستگی</li><li>هشدار فقط وقتی سیگنال واقعی باشه</li><li>آرشیو کامل سیگنال‌ها برای بررسی دقت</li></ul></div>
+    </div>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>تحلیل تکنیکال ساده و شفاف</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">📈</div><h3>RSI + میانگین متحرک</h3><p>دو اندیکاتور کلاسیک و قابل‌اعتماد تحلیل تکنیکال.</p></div>
+      <div class="feat"><div class="icon">🔔</div><h3>هشدار هوشمند</h3><p>فقط وقتی سیگنال معنادار بود، نه هر ۱۵ دقیقه.</p></div>
+      <div class="feat"><div class="icon">🪙</div><h3>هر ارزی</h3><p>قابل تنظیم برای هر جفت‌ارز موردنظرتون.</p></div>
+      <div class="feat"><div class="icon">📊</div><h3>آرشیو کامل</h3><p>هر سیگنال با جزئیات کامل ثبت می‌شه.</p></div>
+      <div class="feat"><div class="icon">⚡</div><h3>رصد ۲۴ ساعته</h3><p>هر ۱۵ دقیقه، بدون وقفه.</p></div>
+      <div class="feat"><div class="icon">📱</div><h3>هشدار تلگرامی</h3><p>مستقیم و فوری، هر جا که باشید.</p></div>
+    </div>
+    <div class="disclaimer">⚠️ این ربات صرفاً یک ابزار تحلیل تکنیکال خودکاره و توصیه‌ی مالی محسوب نمی‌شه. تصمیم نهایی خرید و فروش و مسئولیت آن، همیشه با خود شماست.</div>
+  </div>
+</section>
+<section id="contact"><div class="wrap"><div class="cta-band"><h2>بیایید براتون راه‌اندازیش کنیم</h2><p>یک دمو کوتاه آماده می‌کنم تا خودتون ببینید چطور کار می‌کنه.</p><a class="btn-primary" href="#">پیام در تلگرام</a></div></div></section>
+<footer><div class="wrap">ساخته‌شده با n8n — ربات سیگنال تکنیکال</div></footer>
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

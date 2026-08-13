@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشاور املاک هوشمند — هر مشتری، ملک مناسبش رو پیدا می‌کنه</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#101511;
+    --bg-1:#171D18;
+    --bg-2:#1F2621;
+    --clay:#C08552;
+    --sage:#8FA88A;
+    --text-0:#EFEEE6;
+    --text-1:#A6ACA3;
+    --line: rgba(239,238,230,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(16,21,17,0.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; }
+  .logo span{ color:var(--clay); }
+  nav a.cta{ background:var(--clay); color:#151007; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+
+  .hero{ padding:92px 0 70px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--sage); font-weight:700; border:1px solid rgba(143,168,138,0.3); background:rgba(143,168,138,0.08); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--sage); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1{ font-size:clamp(2.2rem,4.4vw,3.4rem); font-weight:800; line-height:1.32; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--clay); }
+  .hero p.lead{ font-size:1.1rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--clay); color:#151007; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  /* ---- MATCH CARD ---- */
+  .matchbox{ background:var(--bg-1); border:1px solid var(--line); border-radius:22px; padding:22px; box-shadow:0 30px 70px rgba(0,0,0,0.45); }
+  .mb-head{ font-size:0.82rem; color:var(--text-1); margin-bottom:14px; }
+  .listing{
+    display:flex; gap:14px; background:var(--bg-2); border:1px solid var(--line); border-radius:14px;
+    padding:14px; margin-bottom:12px; opacity:0; transform:translateY(8px); animation:rise .5s ease forwards;
+  }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .listing .thumb{ width:56px; height:56px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:1.4rem; background:linear-gradient(135deg, var(--clay), var(--sage)); }
+  .listing .info h4{ font-size:0.9rem; margin-bottom:4px; }
+  .listing .info p{ font-size:0.78rem; color:var(--text-1); }
+  .match-tag{ align-self:flex-start; margin-right:auto; background:rgba(143,168,138,0.15); color:var(--sage); font-size:0.7rem; font-weight:700; padding:4px 9px; border-radius:100px; }
+  .booked{ text-align:center; font-size:0.82rem; color:var(--sage); font-weight:700; margin-top:6px; opacity:0; animation:rise .5s ease forwards; }
+
+  section{ padding:84px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--clay); margin-bottom:12px; }
+  h2{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:48px; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:30px; }
+  .card h3{ font-size:1.02rem; margin-bottom:14px; }
+  .card.problem h3{ color:#C97B5E; }
+  .card.solution h3{ color:var(--sage); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.94rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#C97B5E; font-size:0.78rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--sage); font-size:0.78rem; top:3px; }
+
+  .process{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .step .num{ font-size:2.5rem; font-weight:800; color:transparent; -webkit-text-stroke:1.5px rgba(239,238,230,0.28); display:block; margin-bottom:16px; }
+  .step h3{ font-size:1.02rem; margin-bottom:10px; }
+  .step p{ color:var(--text-1); font-size:0.9rem; }
+
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .feat .icon{ width:38px; height:38px; border-radius:9px; background:rgba(192,133,82,0.14); display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+  .feat h3{ font-size:0.96rem; margin-bottom:8px; }
+  .feat p{ color:var(--text-1); font-size:0.87rem; }
+
+  .cta-band{ background:linear-gradient(135deg,var(--bg-2),var(--bg-1)); border:1px solid var(--line); border-radius:26px; padding:56px 46px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 28px; }
+  footer{ padding:34px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    .process{ grid-template-columns:1fr; }
+    .features{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ .listing, .booked{ animation:none; opacity:1; transform:none; } .eyebrow .dot{ animation:none; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">مشاور<span>هوشمند</span></div>
+    <a class="cta" href="#contact">دریافت دمو رایگان</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> فعال ۲۴ ساعته روی تلگرام</div>
+      <h1>هر مشتری یک بار می‌پرسه.<br><em>یا همون لحظه جواب می‌گیره، یا می‌ره سراغ آژانس بعدی.</em></h1>
+      <p class="lead">دستیاری که نیاز مشتری (منطقه، بودجه، متراژ) رو می‌فهمه، بهترین ملک‌ها رو از لیست شما پیشنهاد می‌ده، وقت بازدید ثبت می‌کنه و مشتری‌های جدی رو مستقیم به شما گزارش می‌ده.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برای آژانسم بسازینش</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+
+    <div class="matchbox">
+      <div class="mb-head">جستجوی مشتری: «۲ خواب، نزدیک متروف، تا ۴ میلیارد»</div>
+      <div class="listing" style="animation-delay:.2s">
+        <div class="thumb">🏠</div>
+        <div class="info"><h4>آپارتمان ۹۵ متری، منطقه ۵</h4><p>۲ خواب · ۳.۸ میلیارد تومان</p></div>
+        <div class="match-tag">۹۲٪ تطابق</div>
+      </div>
+      <div class="listing" style="animation-delay:.7s">
+        <div class="thumb">🏢</div>
+        <div class="info"><h4>آپارتمان ۸۸ متری، منطقه ۵</h4><p>۲ خواب · ۳.۵ میلیارد تومان</p></div>
+        <div class="match-tag">۸۷٪ تطابق</div>
+      </div>
+      <div class="listing" style="animation-delay:1.2s">
+        <div class="thumb">🏡</div>
+        <div class="info"><h4>آپارتمان ۱۰۲ متری، منطقه ۲</h4><p>۲ خواب · ۳.۹ میلیارد تومان</p></div>
+        <div class="match-tag">۸۱٪ تطابق</div>
+      </div>
+      <div class="booked" style="animation-delay:1.7s">📅 وقت بازدید برای گزینه‌ی اول ثبت شد</div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>مشتری‌ای که منتظر جواب می‌مونه، معمولاً منتظر نمی‌مونه</h2>
+    <p class="section-lead">در بازار املاک، سرعت پاسخ‌گویی مستقیماً روی نرخ تبدیل مشتری اثر می‌ذاره.</p>
+    <div class="split">
+      <div class="card problem">
+        <h3>بدون مشاور هوشمند</h3>
+        <ul>
+          <li>پیام‌های خارج از ساعت کاری، صبح جواب داده می‌شن — دیر شده</li>
+          <li>جست‌وجوی دستی در فایل‌های ملک، وقت‌گیره</li>
+          <li>وقت بازدید گاهی فراموش یا تداخل پیدا می‌کنه</li>
+          <li>مشخص نیست کدوم مشتری واقعاً جدیه</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <h3>با مشاور املاک هوشمند</h3>
+        <ul>
+          <li>پاسخ فوری، هر ساعت از شبانه‌روز</li>
+          <li>تطبیق خودکار نیاز مشتری با لیست ملک‌ها</li>
+          <li>ثبت خودکار وقت بازدید در تقویم</li>
+          <li>مشتری‌های جدی، مستقیم و فوری به شما گزارش می‌شن</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">فرآیند کار</div>
+    <h2>از اولین پیام تا رزرو وقت بازدید</h2>
+    <p class="section-lead">سه مرحله‌ای که هر گفتگو با مشتری طی می‌کنه.</p>
+    <div class="process">
+      <div class="step"><span class="num">۰۱</span><h3>نیاز رو می‌فهمه</h3><p>منطقه، بودجه و متراژ موردنظر مشتری رو با چند سوال کوتاه جمع می‌کنه.</p></div>
+      <div class="step"><span class="num">۰۲</span><h3>ملک پیشنهاد می‌ده</h3><p>از لیست واقعی شما، بهترین گزینه‌های منطبق رو معرفی می‌کنه.</p></div>
+      <div class="step"><span class="num">۰۳</span><h3>بازدید هماهنگ می‌کنه</h3><p>وقت بازدید رو در تقویم ثبت و به شما اطلاع می‌ده.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>ساخته‌شده برای گردش کار واقعی یک آژانس</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">🔍</div><h3>تطبیق هوشمند ملک</h3><p>بر اساس بودجه و نیاز واقعی، نه فقط جست‌وجوی کلیدواژه‌ای.</p></div>
+      <div class="feat"><div class="icon">📅</div><h3>رزرو خودکار بازدید</h3><p>مستقیم در تقویم شما، بدون رفت‌وبرگشت پیام.</p></div>
+      <div class="feat"><div class="icon">🔥</div><h3>تشخیص مشتری جدی</h3><p>وقتی مشتری آماده‌ی نهایی‌کردنه، فوری به شما خبر می‌ده.</p></div>
+      <div class="feat"><div class="icon">💬</div><h3>حافظه‌ی مکالمه</h3><p>نیازی نیست مشتری دوباره از اول توضیح بده.</p></div>
+      <div class="feat"><div class="icon">💰</div><h3>بدون چانه‌زنی خودکار</h3><p>مذاکره‌ی قیمت نهایی همیشه دست خود شماست.</p></div>
+      <div class="feat"><div class="icon">📊</div><h3>آرشیو کامل لیدها</h3><p>هیچ مشتری بالقوه‌ای گم نمی‌شه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>بیایید یکی برای آژانس شما بسازیم</h2>
+      <p>یک دمو کوتاه با لیست ملک‌های واقعی خودتون آماده می‌کنم تا خودتون ببینید چطور کار می‌کنه.</p>
+      <a class="btn-primary" href="#">پیام در تلگرام</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ساخته‌شده با n8n و هوش مصنوعی — مشاور املاک هوشمند</div></footer>
+
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

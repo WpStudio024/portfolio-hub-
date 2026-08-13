@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دستیار نوبت‌دهی هوشمند کلینیک</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#F3F7F6;
+    --bg-1:#FFFFFF;
+    --bg-2:#EAF1F0;
+    --teal:#1F7A76;
+    --blue:#4A7FA5;
+    --text-0:#182524;
+    --text-1:#5C6866;
+    --line: rgba(24,37,36,0.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(243,247,246,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; }
+  .logo span{ color:var(--teal); }
+  nav a.cta{ background:var(--teal); color:#fff; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+
+  .hero{ padding:88px 0 64px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--teal); font-weight:700; border:1px solid rgba(31,122,118,0.25); background:rgba(31,122,118,0.07); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--teal); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1{ font-size:clamp(2.1rem,4.2vw,3.2rem); font-weight:800; line-height:1.36; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--teal); }
+  .hero p.lead{ font-size:1.08rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--teal); color:#fff; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; box-shadow:0 14px 30px rgba(31,122,118,0.22); }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  /* ---- APPOINTMENT CARD ---- */
+  .apptcard{ background:var(--bg-1); border:1px solid var(--line); border-radius:22px; padding:26px; box-shadow:0 30px 60px rgba(24,37,36,0.09); }
+  .apptcard .head{ display:flex; align-items:center; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:16px; }
+  .apptcard .avatar{ width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg, var(--teal), var(--blue)); display:flex; align-items:center; justify-content:center; }
+  .apptcard .head .name{ font-weight:700; font-size:0.95rem; }
+  .apptcard .head .status{ font-size:0.78rem; color:var(--teal); }
+  .row{ display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px dashed var(--line); font-size:0.9rem; opacity:0; transform:translateY(6px); animation:rise .5s ease forwards; }
+  .row:last-of-type{ border-bottom:none; }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .row .k{ color:var(--text-1); }
+  .row .v{ font-weight:700; }
+  .confirm-badge{ margin-top:16px; text-align:center; background:rgba(31,122,118,0.08); color:var(--teal); font-weight:700; font-size:0.85rem; padding:10px; border-radius:12px; opacity:0; animation:rise .5s ease forwards; animation-delay:1.8s; }
+
+  section{ padding:80px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--teal); margin-bottom:12px; }
+  h2{ font-size:clamp(1.55rem,2.8vw,2.15rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:46px; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .card h3{ font-size:1rem; margin-bottom:14px; }
+  .card.problem h3{ color:#C9694F; }
+  .card.solution h3{ color:var(--teal); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.92rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#C9694F; font-size:0.76rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--teal); font-size:0.76rem; top:3px; }
+
+  .process{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .step .num{ font-size:2.4rem; font-weight:800; color:transparent; -webkit-text-stroke:1.5px rgba(24,37,36,0.18); display:block; margin-bottom:14px; }
+  .step h3{ font-size:1rem; margin-bottom:10px; }
+  .step p{ color:var(--text-1); font-size:0.88rem; }
+
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .feat .icon{ width:36px; height:36px; border-radius:9px; background:rgba(31,122,118,0.09); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feat h3{ font-size:0.94rem; margin-bottom:8px; }
+  .feat p{ color:var(--text-1); font-size:0.85rem; }
+
+  .safety-note{ background:var(--bg-2); border:1px solid rgba(31,122,118,0.18); border-radius:16px; padding:22px 26px; margin-top:36px; font-size:0.9rem; color:var(--text-1); }
+  .safety-note b{ color:var(--text-0); }
+
+  .cta-band{ background:linear-gradient(135deg, var(--bg-2), var(--bg-1)); border:1px solid var(--line); border-radius:24px; padding:52px 44px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 26px; }
+  footer{ padding:32px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    .process{ grid-template-columns:1fr; }
+    .features{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ .row, .confirm-badge{ animation:none; opacity:1; transform:none; } .eyebrow .dot{ animation:none; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">دستیار<span>نوبت‌دهی</span></div>
+    <a class="cta" href="#contact">دریافت دمو رایگان</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> فعال ۲۴ ساعته روی تلگرام</div>
+      <h1>وقتی منشی جواب نمی‌ده،<br><em>بیمار نوبتش رو نمی‌گیره.</em></h1>
+      <p class="lead">دستیاری که نوبت می‌گیره، در تقویم ثبت می‌کنه، یادآوری روز قبل می‌فرسته — و مهم‌تر از همه، هرگز جای پزشک تشخیص نمی‌ده؛ هر سوال پزشکی مستقیم به پرسنل شما می‌رسه.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برای کلینیکم بسازینش</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+
+    <div class="apptcard">
+      <div class="head">
+        <div class="avatar"></div>
+        <div>
+          <div class="name">دستیار نوبت‌دهی</div>
+          <div class="status">آنلاین</div>
+        </div>
+      </div>
+      <div class="row" style="animation-delay:.2s"><span class="k">بیمار</span><span class="v">سارا محمدی</span></div>
+      <div class="row" style="animation-delay:.6s"><span class="k">پزشک</span><span class="v">دکتر کریمی</span></div>
+      <div class="row" style="animation-delay:1s"><span class="k">تاریخ و ساعت</span><span class="v">سه‌شنبه، ۱۶:۳۰</span></div>
+      <div class="row" style="animation-delay:1.4s"><span class="k">نوع ویزیت</span><span class="v">مشاوره عمومی</span></div>
+      <div class="confirm-badge">✓ نوبت ثبت شد و یادآوری روز قبل تنظیم شد</div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>هر تماس بی‌پاسخ، یعنی یک بیمار که جای دیگه نوبت می‌گیره</h2>
+    <p class="section-lead">در ساعات شلوغ، هماهنگی نوبت‌دهی معمولاً اولین چیزیه که عقب می‌افته.</p>
+    <div class="split">
+      <div class="card problem">
+        <h3>بدون دستیار هوشمند</h3>
+        <ul>
+          <li>تماس‌ها در ساعات شلوغ بی‌پاسخ می‌مونه</li>
+          <li>نوبت‌های فراموش‌شده، هزینه‌ی زمانی واقعی دارن</li>
+          <li>هماهنگی دستی بین چند پزشک، وقت‌گیره</li>
+          <li>سوالات پزشکی گاهی اشتباه جواب داده می‌شن</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <h3>با دستیار نوبت‌دهی هوشمند</h3>
+        <ul>
+          <li>پاسخ فوری، هر ساعت از شبانه‌روز</li>
+          <li>یادآوری خودکار، کاهش نیامدن بدون اطلاع</li>
+          <li>ثبت خودکار در تقویم، بدون هماهنگی دستی</li>
+          <li>هر سوال پزشکی مستقیم به خود پرسنل ارجاع می‌شه</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">فرآیند کار</div>
+    <h2>از درخواست نوبت تا یادآوری روز قبل</h2>
+    <p class="section-lead">سه مرحله‌ای که هر نوبت طی می‌کنه.</p>
+    <div class="process">
+      <div class="step"><span class="num">۰۱</span><h3>نیاز رو می‌پرسه</h3><p>تخصص موردنیاز و روز/ساعت ترجیحی بیمار رو جویا می‌شه.</p></div>
+      <div class="step"><span class="num">۰۲</span><h3>نوبت ثبت می‌کنه</h3><p>وقت خالی پزشک رو چک و در تقویم و دفتر نوبت‌ها ثبت می‌کنه.</p></div>
+      <div class="step"><span class="num">۰۳</span><h3>یادآوری می‌فرسته</h3><p>روز قبل از نوبت، خودکار به بیمار پیام یادآوری می‌ده.</p></div>
+    </div>
+    <div class="safety-note">
+      <b>حد و مرز مهم:</b> این دستیار فقط در نقش نوبت‌دهی و اطلاعات اداریه. هیچ‌وقت تشخیص پزشکی، توصیه‌ی دارویی یا نظر درمانی نمی‌ده — و اگر پیامی نشونه‌ی وضعیت اورژانسی داشته باشه، بلافاصله بیمار رو به تماس با اورژانس راهنمایی می‌کنه و همزمان پرسنل شما رو خبر می‌کنه.
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>ساخته‌شده برای گردش کار واقعی یک کلینیک</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">📅</div><h3>رزرو خودکار نوبت</h3><p>مستقیم در تقویم کلینیک، بدون هماهنگی دستی.</p></div>
+      <div class="feat"><div class="icon">🔔</div><h3>یادآوری هوشمند</h3><p>کاهش نیامدن بدون اطلاع با پیام یادآوری روز قبل.</p></div>
+      <div class="feat"><div class="icon">🚨</div><h3>تشخیص وضعیت اورژانسی</h3><p>ارجاع فوری به اورژانس و اطلاع‌رسانی همزمان به پرسنل.</p></div>
+      <div class="feat"><div class="icon">🩺</div><h3>بدون تشخیص پزشکی</h3><p>هر سوال درمانی مستقیم به خود پزشک/پرسنل ارجاع می‌شه.</p></div>
+      <div class="feat"><div class="icon">💬</div><h3>پاسخ به سوالات اداری</h3><p>ساعات کاری، مدارک لازم، نحوه‌ی پذیرش بیمه.</p></div>
+      <div class="feat"><div class="icon">📋</div><h3>آرشیو کامل نوبت‌ها</h3><p>دفتر منظم برای پیگیری و گزارش‌گیری.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>بیایید یکی برای کلینیک شما بسازیم</h2>
+      <p>یک دمو کوتاه با برنامه‌ی واقعی پزشکان خودتون آماده می‌کنم تا خودتون ببینید چطور کار می‌کنه.</p>
+      <a class="btn-primary" href="#">پیام در تلگرام</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ساخته‌شده با n8n و هوش مصنوعی — دستیار نوبت‌دهی هوشمند</div></footer>
+
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

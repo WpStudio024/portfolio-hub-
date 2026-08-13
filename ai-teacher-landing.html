@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دستیار مشاوره تحصیلی هوشمند</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#171426;
+    --bg-1:#201C36;
+    --bg-2:#2A2447;
+    --amber:#F0A84E;
+    --sky:#6FB7E0;
+    --text-0:#F5F2EA;
+    --text-1:#A79FC0;
+    --line: rgba(245,242,234,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(23,20,38,0.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; }
+  .logo span{ color:var(--amber); }
+  nav a.cta{ background:var(--amber); color:#221708; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+
+  .hero{ padding:92px 0 68px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--sky); font-weight:700; border:1px solid rgba(111,183,224,0.3); background:rgba(111,183,224,0.08); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--sky); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1{ font-size:clamp(2.1rem,4.2vw,3.3rem); font-weight:800; line-height:1.34; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--amber); }
+  .hero p.lead{ font-size:1.08rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--amber); color:#221708; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  /* ---- COURSE MATCH CARD ---- */
+  .coursebox{ background:var(--bg-1); border:1px solid var(--line); border-radius:22px; padding:24px; box-shadow:0 30px 60px rgba(0,0,0,0.45); }
+  .cb-title{ font-size:0.85rem; color:var(--text-1); margin-bottom:16px; }
+  .course{ display:flex; align-items:center; gap:14px; background:var(--bg-2); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; opacity:0; transform:translateY(8px); animation:rise .5s ease forwards; }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .course .badge{ width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg, var(--amber), var(--sky)); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+  .course .info h4{ font-size:0.9rem; margin-bottom:4px; }
+  .course .info p{ font-size:0.78rem; color:var(--text-1); }
+  .enroll-badge{ text-align:center; margin-top:14px; font-size:0.82rem; color:var(--sky); font-weight:700; opacity:0; animation:rise .5s ease forwards; animation-delay:1.6s; }
+
+  section{ padding:82px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--amber); margin-bottom:12px; }
+  h2{ font-size:clamp(1.55rem,2.8vw,2.15rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:46px; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .card h3{ font-size:1rem; margin-bottom:14px; }
+  .card.problem h3{ color:#D98A6B; }
+  .card.solution h3{ color:var(--sky); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.92rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#D98A6B; font-size:0.76rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--sky); font-size:0.76rem; top:3px; }
+
+  .process{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .step .num{ font-size:2.4rem; font-weight:800; color:transparent; -webkit-text-stroke:1.5px rgba(245,242,234,0.25); display:block; margin-bottom:14px; }
+  .step h3{ font-size:1rem; margin-bottom:10px; }
+  .step p{ color:var(--text-1); font-size:0.88rem; }
+
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .feat .icon{ width:36px; height:36px; border-radius:9px; background:rgba(240,168,78,0.14); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feat h3{ font-size:0.94rem; margin-bottom:8px; }
+  .feat p{ color:var(--text-1); font-size:0.85rem; }
+
+  .cta-band{ background:linear-gradient(135deg,var(--bg-2),var(--bg-1)); border:1px solid var(--line); border-radius:24px; padding:52px 44px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 26px; }
+  footer{ padding:32px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    .process{ grid-template-columns:1fr; }
+    .features{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ .course, .enroll-badge{ animation:none; opacity:1; transform:none; } .eyebrow .dot{ animation:none; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">دستیار<span>آموزشگاه</span></div>
+    <a class="cta" href="#contact">دریافت دمو رایگان</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> فعال ۲۴ ساعته روی تلگرام</div>
+      <h1>سوال درباره‌ی دوره‌ها،<br><em>همیشه یک پاسخ فاصله داره.</em></h1>
+      <p class="lead">دستیاری که به سوالات دوره‌ها جواب می‌ده، بهترین گزینه رو بر اساس سطح و بودجه‌ی هنرجو پیشنهاد می‌ده، ثبت‌نام می‌گیره و یادآوری کلاس می‌فرسته — بدون این‌که هیچ سوالی بی‌جواب بمونه.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برای آموزشگاهم بسازینش</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+
+    <div class="coursebox">
+      <div class="cb-title">جستجو: «دوره پایتون مبتدی، عصرها»</div>
+      <div class="course" style="animation-delay:.2s">
+        <div class="badge">🐍</div>
+        <div class="info"><h4>پایتون مقدماتی</h4><p>۸ جلسه · شنبه و دوشنبه ۱۸:۰۰ · ۲.۲ میلیون تومان</p></div>
+      </div>
+      <div class="course" style="animation-delay:.7s">
+        <div class="badge">💻</div>
+        <div class="info"><h4>برنامه‌نویسی پایه با پایتون</h4><p>۱۲ جلسه · یکشنبه و سه‌شنبه ۱۹:۰۰ · ۲.۸ میلیون تومان</p></div>
+      </div>
+      <div class="enroll-badge">🎉 ثبت‌نام دوره‌ی اول انجام شد</div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>هنرجویی که سوالش دیر جواب داده بشه، ثبت‌نام رو فراموش می‌کنه</h2>
+    <p class="section-lead">در تصمیم به ثبت‌نام، سرعت پاسخ‌گویی نقش تعیین‌کننده‌ای داره.</p>
+    <div class="split">
+      <div class="card problem">
+        <h3>بدون دستیار هوشمند</h3>
+        <ul>
+          <li>پیام‌های خارج از ساعت کاری، فردا جواب داده می‌شن</li>
+          <li>مقایسه‌ی دستی دوره‌های مناسب، وقت‌گیره</li>
+          <li>هنرجو کلاسش رو فراموش می‌کنه و غیبت می‌زنه</li>
+          <li>پیگیری لیدهای مردد، سازمان‌یافته نیست</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <h3>با دستیار مشاوره‌ی تحصیلی</h3>
+        <ul>
+          <li>پاسخ فوری، هر ساعت از شبانه‌روز</li>
+          <li>پیشنهاد خودکار دوره‌ی مناسب سطح و بودجه</li>
+          <li>یادآوری کلاس، کاهش غیبت هنرجو</li>
+          <li>آرشیو منظم از هر مکالمه و ثبت‌نام</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">فرآیند کار</div>
+    <h2>از اولین سوال تا نشستن پشت کلاس</h2>
+    <p class="section-lead">سه مرحله‌ای که هر هنرجو طی می‌کنه.</p>
+    <div class="process">
+      <div class="step"><span class="num">۰۱</span><h3>نیاز رو می‌پرسه</h3><p>موضوع، سطح و زمان ترجیحی هنرجو رو جویا می‌شه.</p></div>
+      <div class="step"><span class="num">۰۲</span><h3>دوره پیشنهاد می‌ده</h3><p>از لیست واقعی دوره‌های شما، بهترین گزینه‌ها رو معرفی می‌کنه.</p></div>
+      <div class="step"><span class="num">۰۳</span><h3>ثبت‌نام و یادآوری</h3><p>درخواست ثبت‌نام رو می‌گیره و پیش از هر جلسه یادآوری می‌فرسته.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>ساخته‌شده برای گردش کار واقعی یک آموزشگاه</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">📚</div><h3>پیشنهاد دوره هوشمند</h3><p>بر اساس سطح، بودجه و زمان واقعی هنرجو.</p></div>
+      <div class="feat"><div class="icon">✍️</div><h3>ثبت‌نام خودکار</h3><p>اطلاعات هنرجو رو می‌گیره و مستقیم به آموزشگاه می‌فرسته.</p></div>
+      <div class="feat"><div class="icon">🔔</div><h3>یادآوری کلاس</h3><p>پیش از هر جلسه، خودکار به هنرجو یادآوری می‌کنه.</p></div>
+      <div class="feat"><div class="icon">💬</div><h3>حافظه‌ی مکالمه</h3><p>هنرجو نیازی نیست دوباره از اول توضیح بده.</p></div>
+      <div class="feat"><div class="icon">💰</div><h3>بدون تخفیف خودسرانه</h3><p>شرایط پرداخت همیشه دست خود آموزشگاهه.</p></div>
+      <div class="feat"><div class="icon">📊</div><h3>آرشیو کامل هنرجویان</h3><p>هیچ سرنخ ثبت‌نامی گم نمی‌شه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>بیایید یکی برای آموزشگاه شما بسازیم</h2>
+      <p>یک دمو کوتاه با دوره‌های واقعی خودتون آماده می‌کنم تا خودتون ببینید چطور کار می‌کنه.</p>
+      <a class="btn-primary" href="#">پیام در تلگرام</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ساخته‌شده با n8n و هوش مصنوعی — دستیار مشاوره تحصیلی هوشمند</div></footer>
+
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

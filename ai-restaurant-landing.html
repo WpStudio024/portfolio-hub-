@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دستیار سفارش‌گیر رستوران — سفارش، بدون معطلی</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#1A130E;
+    --bg-1:#241B14;
+    --bg-2:#2E231A;
+    --red:#E1583F;
+    --green:#8FBF6F;
+    --text-0:#F6EFE4;
+    --text-1:#BBA997;
+    --line: rgba(246,239,228,0.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(26,19,14,0.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; }
+  .logo span{ color:var(--red); }
+  nav a.cta{ background:var(--red); color:#1A130E; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+
+  .hero{ padding:92px 0 70px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--green); font-weight:700; border:1px solid rgba(143,191,111,0.3); background:rgba(143,191,111,0.08); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--green); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1{ font-size:clamp(2.2rem,4.4vw,3.4rem); font-weight:800; line-height:1.3; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--red); }
+  .hero p.lead{ font-size:1.1rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--red); color:#1A130E; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  /* ---- ORDER TICKET ---- */
+  .ticket-holder{ display:flex; justify-content:center; }
+  .ticket{
+    width:100%; max-width:340px; background:var(--bg-2);
+    border:1px solid var(--line); border-radius:6px;
+    padding:26px 24px; position:relative;
+    box-shadow:0 30px 70px rgba(0,0,0,0.5);
+  }
+  .ticket::before, .ticket::after{
+    content:''; position:absolute; right:-1px; left:-1px; height:14px;
+    background:
+      radial-gradient(circle at 8px 0, transparent 7px, var(--bg-0) 7.5px) 0 0/16px 14px repeat-x;
+  }
+  .ticket::before{ top:-13px; transform:rotate(180deg); }
+  .ticket::after{ bottom:-13px; }
+  .ticket-head{ text-align:center; padding-bottom:14px; border-bottom:1px dashed var(--line); margin-bottom:14px; }
+  .ticket-head .t1{ font-weight:800; font-size:0.95rem; letter-spacing:0.04em; }
+  .ticket-head .t2{ font-size:0.75rem; color:var(--text-1); margin-top:4px; }
+  .titem{
+    display:flex; justify-content:space-between; font-size:0.85rem;
+    padding:7px 0; opacity:0; transform:translateX(6px);
+    animation: print .45s ease forwards;
+  }
+  @keyframes print{ to{opacity:1; transform:translateX(0);} }
+  .titem span:first-child{ color:var(--text-0); }
+  .titem span:last-child{ color:var(--text-1); }
+  .ttotal{ display:flex; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line); font-weight:800; font-size:0.95rem; opacity:0; animation:print .45s ease forwards; animation-delay:2.2s; }
+  .tstatus{ text-align:center; margin-top:16px; font-size:0.78rem; color:var(--green); font-weight:700; opacity:0; animation:print .45s ease forwards; animation-delay:2.6s; }
+
+  section{ padding:84px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--red); margin-bottom:12px; }
+  h2{ font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:48px; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:30px; }
+  .card h3{ font-size:1.02rem; margin-bottom:14px; }
+  .card.problem h3{ color:#E88754; }
+  .card.solution h3{ color:var(--green); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.94rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#E88754; font-size:0.78rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--green); font-size:0.78rem; top:3px; }
+
+  .process{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .step .num{ font-size:2.5rem; font-weight:800; color:transparent; -webkit-text-stroke:1.5px rgba(246,239,228,0.28); display:block; margin-bottom:16px; }
+  .step h3{ font-size:1.02rem; margin-bottom:10px; }
+  .step p{ color:var(--text-1); font-size:0.9rem; }
+
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .feat .icon{ width:38px; height:38px; border-radius:9px; background:rgba(225,88,63,0.13); display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+  .feat h3{ font-size:0.96rem; margin-bottom:8px; }
+  .feat p{ color:var(--text-1); font-size:0.87rem; }
+
+  .cta-band{ background:linear-gradient(135deg,var(--bg-2),var(--bg-1)); border:1px solid var(--line); border-radius:26px; padding:56px 46px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 28px; }
+  footer{ padding:34px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    .process{ grid-template-columns:1fr; }
+    .features{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ .titem, .ttotal, .tstatus{ animation:none; opacity:1; transform:none; } .eyebrow .dot{ animation:none; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">دستیار<span>سفارش</span></div>
+    <a class="cta" href="#contact">دریافت دمو رایگان</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> فعال ۲۴ ساعته روی تلگرام</div>
+      <h1>ساعت شلوغی، تلفن سرش گرمه.<br><em>این‌بار سفارش از دست نمی‌ره.</em></h1>
+      <p class="lead">دستیاری که هم با دکمه‌ی ساده، هم با یک پیام معمولی سفارش می‌گیره، سبد و آدرس رو جمع می‌کنه و مستقیم به آشپزخونه می‌فرسته — بدون این‌که کسی پشت خط بمونه.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برای رستورانم بسازینش</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+
+    <div class="ticket-holder">
+      <div class="ticket">
+        <div class="ticket-head">
+          <div class="t1">فیش سفارش</div>
+          <div class="t2">میز ۴ — تلگرام</div>
+        </div>
+        <div class="titem" style="animation-delay:.3s"><span>پیتزا مخصوص ×۱</span><span>۱۸۵٬۰۰۰</span></div>
+        <div class="titem" style="animation-delay:.8s"><span>سیب‌زمینی سرخ‌کرده</span><span>۶۵٬۰۰۰</span></div>
+        <div class="titem" style="animation-delay:1.3s"><span>نوشابه خانواده</span><span>۴۵٬۰۰۰</span></div>
+        <div class="titem" style="animation-delay:1.8s"><span>سالاد سزار</span><span>۹۰٬۰۰۰</span></div>
+        <div class="ttotal"><span>جمع کل</span><span>۳۸۵٬۰۰۰ تومان</span></div>
+        <div class="tstatus">✓ برای آشپزخانه ارسال شد</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>ساعت اوج شلوغی، دقیقاً همون‌جاست که سفارش از دست می‌ره</h2>
+    <p class="section-lead">وقتی همه‌ی پیام‌ها و تماس‌ها هم‌زمان می‌رسن، این چیزیه که واقعاً اتفاق می‌افته.</p>
+    <div class="split">
+      <div class="card problem">
+        <h3>بدون دستیار سفارش‌گیر</h3>
+        <ul>
+          <li>تلفن مشغوله، مشتری تلگرامی معطل می‌مونه</li>
+          <li>ثبت دستی سفارش یعنی اشتباه در جمع صورت‌حساب</li>
+          <li>آدرس/میز گاهی اشتباه یادداشت می‌شه</li>
+          <li>هیچ آرشیوی از سفارش‌های پرتکرار برای تحلیل منو نیست</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <h3>با دستیار سفارش‌گیر هوشمند</h3>
+        <ul>
+          <li>سفارش هم‌زمان از چند مشتری، بدون معطلی</li>
+          <li>جمع صورت‌حساب خودکار و بدون خطا</li>
+          <li>آدرس/میز مستقیم ثبت و به آشپزخانه فرستاده می‌شه</li>
+          <li>آرشیو کامل سفارش‌ها برای تحلیل پرفروش‌ترین آیتم‌ها</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">فرآیند کار</div>
+    <h2>از پیام اول تا رسیدن فیش به آشپزخانه</h2>
+    <p class="section-lead">سه مرحله‌ای که هر سفارش طی می‌کنه.</p>
+    <div class="process">
+      <div class="step"><span class="num">۰۱</span><h3>سفارش می‌گیره</h3><p>با دکمه‌ی منو یا با یک پیام ساده مثل «یه پیتزا مخصوص می‌خوام».</p></div>
+      <div class="step"><span class="num">۰۲</span><h3>سبد رو جمع می‌کنه</h3><p>جمع قیمت رو حساب می‌کنه و آدرس یا شماره میز رو می‌پرسه.</p></div>
+      <div class="step"><span class="num">۰۳</span><h3>به آشپزخانه می‌فرسته</h3><p>فیش کامل سفارش مستقیم به گروه تلگرامی آشپزخانه می‌رسه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>ساخته‌شده برای شلوغی واقعی ساعت پیک</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">🔘</div><h3>سفارش با دکمه</h3><p>منو، دسته‌بندی و قیمت — همه با چند کلیک، بدون تایپ.</p></div>
+      <div class="feat"><div class="icon">💬</div><h3>سفارش با پیام آزاد</h3><p>مشتری‌هایی که ترجیح می‌دن راحت تایپ کنن هم پوشش داده می‌شن.</p></div>
+      <div class="feat"><div class="icon">🧾</div><h3>فیش خودکار</h3><p>جمع سفارش و اطلاعات تحویل، بدون محاسبه‌ی دستی.</p></div>
+      <div class="feat"><div class="icon">🍳</div><h3>اتصال به آشپزخانه</h3><p>هر سفارش لحظه‌ای به گروه تلگرامی آشپزخانه می‌رسه.</p></div>
+      <div class="feat"><div class="icon">❓</div><h3>پاسخ به سوالات عمومی</h3><p>ساعت کاری، مواد اولیه، حساسیت‌های غذایی — خودکار جواب داده می‌شه.</p></div>
+      <div class="feat"><div class="icon">📈</div><h3>گزارش پرفروش‌ها</h3><p>آرشیو سفارش‌ها برای تصمیم بهتر درباره‌ی منو.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>بیایید یکی برای رستوران/کافه‌ی شما بسازیم</h2>
+      <p>یک دمو کوتاه با منوی واقعی خودتون آماده می‌کنم تا خودتون ببینید چطور کار می‌کنه.</p>
+      <a class="btn-primary" href="#">پیام در تلگرام</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ساخته‌شده با n8n و هوش مصنوعی — دستیار سفارش‌گیر رستوران</div></footer>
+
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

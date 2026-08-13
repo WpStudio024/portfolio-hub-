@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دستیار منابع انسانی هوشمند</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#14171C;
+    --bg-1:#1B1F26;
+    --bg-2:#232833;
+    --indigo:#6C7CE0;
+    --amber:#E8A845;
+    --text-0:#EDEEF2;
+    --text-1:#9AA0AC;
+    --line: rgba(237,238,242,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(20,23,28,0.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; }
+  .logo span{ color:var(--indigo); }
+  nav a.cta{ background:var(--indigo); color:#0F1114; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+
+  .hero{ padding:88px 0 64px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--amber); font-weight:700; border:1px solid rgba(232,168,69,0.3); background:rgba(232,168,69,0.08); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--amber); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1{ font-size:clamp(2.1rem,4.2vw,3.3rem); font-weight:800; line-height:1.33; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--indigo); }
+  .hero p.lead{ font-size:1.08rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--indigo); color:#0F1114; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  /* ---- STACKED CARDS ---- */
+  .stack{ display:flex; flex-direction:column; gap:16px; }
+  .mini-card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:20px; opacity:0; transform:translateY(10px); animation:rise .55s ease forwards; }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .mini-card .tag{ font-size:0.72rem; font-weight:700; color:var(--text-1); margin-bottom:10px; }
+  .mini-card h4{ font-size:0.95rem; margin-bottom:6px; }
+  .mini-card p{ font-size:0.82rem; color:var(--text-1); }
+  .score-bar{ height:6px; background:var(--bg-2); border-radius:100px; margin-top:12px; overflow:hidden; }
+  .score-fill{ height:100%; background:linear-gradient(90deg, var(--indigo), var(--amber)); width:0%; animation:fill 1s ease forwards; animation-delay:.6s; }
+  @keyframes fill{ to{ width:87%; } }
+  .score-label{ font-size:0.72rem; color:var(--amber); font-weight:700; margin-top:6px; }
+  .approve-row{ display:flex; gap:10px; margin-top:14px; }
+  .approve-btn{ flex:1; text-align:center; padding:9px; border-radius:10px; font-size:0.82rem; font-weight:700; }
+  .approve-btn.yes{ background:rgba(108,124,224,0.15); color:var(--indigo); border:1px solid rgba(108,124,224,0.3); }
+  .approve-btn.no{ background:rgba(237,238,242,0.06); color:var(--text-1); border:1px solid var(--line); }
+  .approved-tag{ margin-top:10px; font-size:0.78rem; color:var(--amber); font-weight:700; text-align:center; }
+
+  section{ padding:80px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--indigo); margin-bottom:12px; }
+  h2{ font-size:clamp(1.55rem,2.8vw,2.15rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:46px; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .card h3{ font-size:1rem; margin-bottom:14px; }
+  .card.problem h3{ color:#D08A5C; }
+  .card.solution h3{ color:var(--indigo); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.92rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#D08A5C; font-size:0.76rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--indigo); font-size:0.76rem; top:3px; }
+
+  .process{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  .track{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:26px; }
+  .track h3{ font-size:1rem; margin-bottom:16px; color:var(--amber); }
+  .track ol{ padding-right:18px; color:var(--text-1); font-size:0.9rem; display:flex; flex-direction:column; gap:10px; }
+
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .feat .icon{ width:36px; height:36px; border-radius:9px; background:rgba(108,124,224,0.13); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feat h3{ font-size:0.94rem; margin-bottom:8px; }
+  .feat p{ color:var(--text-1); font-size:0.85rem; }
+
+  .cta-band{ background:linear-gradient(135deg, var(--bg-2), var(--bg-1)); border:1px solid var(--line); border-radius:24px; padding:52px 44px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 26px; }
+  footer{ padding:32px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    .process{ grid-template-columns:1fr; }
+    .features{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ .mini-card{ animation:none; opacity:1; transform:none; } .score-fill{ animation:none; width:87%; } .eyebrow .dot{ animation:none; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">دستیار<span>منابع‌انسانی</span></div>
+    <a class="cta" href="#contact">دریافت دمو رایگان</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> فعال ۲۴ ساعته روی تلگرام</div>
+      <h1>غربالگری متقاضی و تایید مرخصی،<br><em>بدون رفت‌وبرگشت پیام و ایمیل.</em></h1>
+      <p class="lead">دستیاری که متقاضیان استخدام رو اولیه بررسی و امتیازدهی می‌کنه، و درخواست‌های مرخصی رو با یک دکمه برای مدیر می‌فرسته — تصمیم نهایی همیشه دست خود شماست.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برای شرکتم بسازینش</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="mini-card" style="animation-delay:.1s">
+        <div class="tag">غربالگری متقاضی</div>
+        <h4>سارا احمدی — طراح UI/UX</h4>
+        <p>۴ سال سابقه، تسلط به Figma، آماده‌ی شروع فوری</p>
+        <div class="score-bar"><div class="score-fill"></div></div>
+        <div class="score-label">امتیاز تطابق: ۸۷٪</div>
+      </div>
+      <div class="mini-card" style="animation-delay:.6s">
+        <div class="tag">درخواست مرخصی</div>
+        <h4>علی رضایی — ۳ روز مرخصی استعلاجی</h4>
+        <p>۱۲ تا ۱۴ مرداد — مانده‌ی مرخصی کافیه</p>
+        <div class="approve-row">
+          <div class="approve-btn yes">✅ تایید</div>
+          <div class="approve-btn no">❌ رد</div>
+        </div>
+        <div class="approved-tag">تایید شد و به کارمند اطلاع داده شد</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>کارهای تکراری منابع انسانی، وقت تصمیم‌های مهم رو می‌گیرن</h2>
+    <p class="section-lead">غربالگری اولیه و تایید مرخصی، معمولاً وقت‌گیرترین بخش‌های روزمره‌ی HR هستن.</p>
+    <div class="split">
+      <div class="card problem">
+        <h3>بدون دستیار هوشمند</h3>
+        <ul>
+          <li>هر متقاضی باید دستی مصاحبه‌ی اولیه بشه</li>
+          <li>درخواست مرخصی از طریق پیام‌های پراکنده پیگیری می‌شه</li>
+          <li>مانده‌ی مرخصی هر کارمند دستی چک می‌شه</li>
+          <li>هیچ آرشیو منظمی از متقاضیان قبلی نیست</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <h3>با دستیار منابع انسانی هوشمند</h3>
+        <ul>
+          <li>غربالگری اولیه‌ی خودکار با امتیاز تطابق</li>
+          <li>درخواست مرخصی با یک دکمه تایید یا رد می‌شه</li>
+          <li>مانده‌ی مرخصی خودکار چک می‌شه</li>
+          <li>آرشیو کامل متقاضیان و درخواست‌ها</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">فرآیند کار</div>
+    <h2>دو مسیر مستقل، یک دستیار</h2>
+    <p class="section-lead">هرکدوم از این دو قابلیت مستقل کار می‌کنه، ولی هر دو با یک الگوی مشترک ساخته شدن.</p>
+    <div class="process">
+      <div class="track">
+        <h3>مسیر جذب و استخدام</h3>
+        <ol>
+          <li>متقاضی موقعیت شغلی موردنظرش رو انتخاب می‌کنه</li>
+          <li>دستیار چند سوال کلیدی می‌پرسه</li>
+          <li>امتیاز تطابق محاسبه و برای HR ارسال می‌شه</li>
+        </ol>
+      </div>
+      <div class="track">
+        <h3>مسیر درخواست مرخصی</h3>
+        <ol>
+          <li>کارمند تاریخ و دلیل مرخصی رو اعلام می‌کنه</li>
+          <li>مانده‌ی مرخصی خودکار چک می‌شه</li>
+          <li>مدیر با یک دکمه تایید یا رد می‌کنه</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>ساخته‌شده برای گردش کار واقعی یک تیم HR</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">🎯</div><h3>امتیازدهی اولیه</h3><p>بر اساس شرایط واقعی موقعیت شغلی، نه حدس و گمان.</p></div>
+      <div class="feat"><div class="icon">🔘</div><h3>تایید با یک کلیک</h3><p>مدیر بدون باز کردن هیچ فرمی، مستقیم از تلگرام تصمیم می‌گیره.</p></div>
+      <div class="feat"><div class="icon">📊</div><h3>چک خودکار مانده مرخصی</h3><p>بدون نیاز به مراجعه به فایل اکسل جداگانه.</p></div>
+      <div class="feat"><div class="icon">📁</div><h3>آرشیو کامل</h3><p>سابقه‌ی همه‌ی متقاضیان و درخواست‌ها، همیشه در دسترس.</p></div>
+      <div class="feat"><div class="icon">🙋</div><h3>تصمیم نهایی دست شماست</h3><p>دستیار هرگز خودش استخدام یا مرخصی رو تایید نمی‌کنه.</p></div>
+      <div class="feat"><div class="icon">⚙️</div><h3>راه‌اندازی سریع</h3><p>در عرض چند روز، اختصاصی برای شرکت شما آماده می‌شه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>بیایید یکی برای تیم HR شما بسازیم</h2>
+      <p>یک دمو کوتاه با موقعیت‌های شغلی و ساختار واقعی تیم شما آماده می‌کنم.</p>
+      <a class="btn-primary" href="#">پیام در تلگرام</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ساخته‌شده با n8n و هوش مصنوعی — دستیار منابع انسانی هوشمند</div></footer>
+
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

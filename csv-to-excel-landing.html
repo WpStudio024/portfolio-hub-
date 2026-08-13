@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تبدیل خودکار CSV به اکسل حرفه‌ای</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#12181B;
+    --bg-1:#1A2226;
+    --bg-2:#222C31;
+    --green:#3FA772;
+    --slate:#7C93A0;
+    --text-0:#EDF2F3;
+    --text-1:#8B9AA3;
+    --line: rgba(237,242,243,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(18,24,27,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; }
+  .logo span{ color:var(--green); }
+  nav a.cta{ background:var(--green); color:#08150F; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+
+  .hero{ padding:92px 0 68px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--slate); font-weight:700; border:1px solid rgba(124,147,160,0.3); background:rgba(124,147,160,0.08); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+
+  h1{ font-size:clamp(2.1rem,4.2vw,3.3rem); font-weight:800; line-height:1.34; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--green); }
+  .hero p.lead{ font-size:1.08rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--green); color:#08150F; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  /* ---- CONVERT CARD ---- */
+  .convertbox{ background:var(--bg-1); border:1px solid var(--line); border-radius:22px; padding:28px; box-shadow:0 30px 60px rgba(0,0,0,0.4); text-align:center; }
+  .file-row{ display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:20px; }
+  .file-chip{ background:var(--bg-2); border:1px solid var(--line); border-radius:12px; padding:14px 18px; font-size:0.85rem; display:flex; align-items:center; gap:8px; }
+  .file-chip.csv{ color:#E8B554; }
+  .file-chip.xlsx{ color:var(--green); }
+  .arrow-anim{ font-size:1.3rem; color:var(--text-1); }
+  .progress-bar{ height:6px; background:var(--bg-2); border-radius:100px; overflow:hidden; margin-bottom:12px; }
+  .progress-fill{ height:100%; width:0%; background:var(--green); border-radius:100px; animation:fill 2s ease forwards; animation-delay:.3s; }
+  @keyframes fill{ to{ width:100%; } }
+  .convertbox .status{ font-size:0.85rem; color:var(--text-1); }
+
+  section{ padding:82px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--green); margin-bottom:12px; }
+  h2{ font-size:clamp(1.55rem,2.8vw,2.15rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:46px; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .card h3{ font-size:1rem; margin-bottom:14px; }
+  .card.problem h3{ color:#D98A6B; }
+  .card.solution h3{ color:var(--green); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.92rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#D98A6B; font-size:0.76rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--green); font-size:0.76rem; top:3px; }
+
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .feat .icon{ width:36px; height:36px; border-radius:9px; background:rgba(63,167,114,0.13); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feat h3{ font-size:0.94rem; margin-bottom:8px; }
+  .feat p{ color:var(--text-1); font-size:0.85rem; }
+
+  .cta-band{ background:linear-gradient(135deg,var(--bg-2),var(--bg-1)); border:1px solid var(--line); border-radius:24px; padding:52px 44px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 26px; }
+  footer{ padding:32px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    .features{ grid-template-columns:1fr; }
+    .file-row{ flex-direction:column; }
+  }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">تبدیل<span>خودکار</span></div>
+    <a class="cta" href="#contact">دریافت دمو رایگان</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">ابزار داخلی برای هر تیم</div>
+      <h1>یک فایل CSV خام،<br><em>یک اکسل تمیز و آماده.</em></h1>
+      <p class="lead">فایل خروجی خام از هر سیستمی رو بفرستید، خودکار تمیز، فرمت‌بندی و به یک فایل اکسل حرفه‌ای تبدیل می‌شه — بدون باز کردن دستی و مرتب کردن ستون‌ها.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برای تیمم بسازینش</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+
+    <div class="convertbox">
+      <div class="file-row">
+        <div class="file-chip csv">📄 data.csv</div>
+        <div class="arrow-anim">←</div>
+        <div class="file-chip xlsx">📊 output.xlsx</div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <div class="status">تمیزکاری، فرمت‌بندی و تبدیل خودکار</div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>خروجی خام سیستم‌ها، همیشه به مرتب‌سازی دستی نیاز داره</h2>
+    <p class="section-lead">اعداد اشتباه فرمت‌شده، ستون‌های نامرتب، کاراکترهای اضافی — همه‌شون وقت تیم رو می‌گیرن.</p>
+    <div class="split">
+      <div class="card problem">
+        <h3>بدون تبدیل خودکار</h3>
+        <ul>
+          <li>هر بار دستی باز کردن و مرتب کردن فایل خام</li>
+          <li>خطای انسانی در تبدیل قیمت‌ها و اعداد</li>
+          <li>وقت زیادی صرف کار تکراری می‌شه</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <h3>با تبدیل خودکار</h3>
+        <ul>
+          <li>فایل رو می‌فرستید، اکسل تمیز پس می‌گیرید</li>
+          <li>اعداد و قیمت‌ها خودکار فرمت درست می‌گیرن</li>
+          <li>یک نسخه‌ی بایگانی‌شده هم خودکار ذخیره می‌شه</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>ساده، سریع و قابل اتصال به هر سیستمی</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">🧹</div><h3>تمیزکاری خودکار</h3><p>اعداد، قیمت‌ها و فرمت‌ها درست می‌شن.</p></div>
+      <div class="feat"><div class="icon">📥</div><h3>هر منبعی</h3><p>از هر سیستم یا فرمی که خروجی CSV می‌ده.</p></div>
+      <div class="feat"><div class="icon">🗄️</div><h3>بایگانی خودکار</h3><p>هر تبدیل با تاریخ ذخیره می‌شه.</p></div>
+      <div class="feat"><div class="icon">⚡</div><h3>سریع</h3><p>در عرض چند ثانیه، بدون کار دستی.</p></div>
+      <div class="feat"><div class="icon">🔗</div><h3>قابل اتصال</h3><p>به فرم سایت، اپلیکیشن یا هر جریان کاری دیگه وصل می‌شه.</p></div>
+      <div class="feat"><div class="icon">💰</div><h3>هزینه‌ی پایین</h3><p>یک ابزار ساده و ارزون برای صرفه‌جویی در وقت تیم.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>بیایید یکی برای تیم شما بسازیم</h2>
+      <p>یک دمو کوتاه با نمونه فایل واقعی خودتون آماده می‌کنم تا خودتون ببینید چطور کار می‌کنه.</p>
+      <a class="btn-primary" href="#">پیام در تلگرام</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ساخته‌شده با n8n — تبدیل خودکار CSV به اکسل</div></footer>
+
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

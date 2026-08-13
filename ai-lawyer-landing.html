@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دستیار پذیرش هوشمند دفتر وکالت</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{
+    font-family:'Vazirmatn';
+    src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations');
+    font-weight:100 900;
+  }
+  :root{
+    --bg-0:#14171C;
+    --bg-1:#1B1F26;
+    --bg-2:#232830;
+    --burgundy:#A24444;
+    --brass:#C2A268;
+    --text-0:#EDEBE6;
+    --text-1:#97A0AC;
+    --line: rgba(237,235,230,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(20,23,28,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; }
+  .logo span{ color:var(--brass); }
+  nav a.cta{ background:var(--brass); color:#1E1706; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+
+  .hero{ padding:92px 0 68px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--brass); font-weight:700; border:1px solid rgba(194,162,104,0.3); background:rgba(194,162,104,0.08); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--brass); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1{ font-size:clamp(2.1rem,4.2vw,3.3rem); font-weight:800; line-height:1.36; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--brass); }
+  .hero p.lead{ font-size:1.08rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--brass); color:#1E1706; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+
+  /* ---- INTAKE CARD ---- */
+  .intakebox{ background:var(--bg-1); border:1px solid var(--line); border-radius:22px; padding:26px; box-shadow:0 30px 60px rgba(0,0,0,0.5); }
+  .intakebox .head{ font-size:0.85rem; color:var(--text-1); margin-bottom:16px; }
+  .row{ display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px dashed var(--line); font-size:0.9rem; opacity:0; transform:translateY(6px); animation:rise .5s ease forwards; }
+  .row:last-of-type{ border-bottom:none; }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .row .k{ color:var(--text-1); }
+  .row .v{ font-weight:700; }
+  .disclaimer{ margin-top:16px; background:rgba(162,68,68,0.1); border:1px solid rgba(162,68,68,0.28); border-radius:12px; padding:12px 14px; font-size:0.78rem; color:#D99; opacity:0; animation:rise .5s ease forwards; animation-delay:1.4s; }
+  .confirm-badge{ margin-top:12px; text-align:center; background:rgba(194,162,104,0.1); color:var(--brass); font-weight:700; font-size:0.85rem; padding:10px; border-radius:12px; opacity:0; animation:rise .5s ease forwards; animation-delay:1.8s; }
+
+  section{ padding:82px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--brass); margin-bottom:12px; }
+  h2{ font-size:clamp(1.55rem,2.8vw,2.15rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:46px; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .card h3{ font-size:1rem; margin-bottom:14px; }
+  .card.problem h3{ color:#C97B5E; }
+  .card.solution h3{ color:var(--brass); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.92rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#C97B5E; font-size:0.76rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--brass); font-size:0.76rem; top:3px; }
+
+  .process{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .step .num{ font-size:2.4rem; font-weight:800; color:transparent; -webkit-text-stroke:1.5px rgba(237,235,230,0.22); display:block; margin-bottom:14px; }
+  .step h3{ font-size:1rem; margin-bottom:10px; }
+  .step p{ color:var(--text-1); font-size:0.88rem; }
+
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .feat .icon{ width:36px; height:36px; border-radius:9px; background:rgba(194,162,104,0.13); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feat h3{ font-size:0.94rem; margin-bottom:8px; }
+  .feat p{ color:var(--text-1); font-size:0.85rem; }
+
+  .boundary-note{ background:var(--bg-2); border:1px solid rgba(194,162,104,0.2); border-radius:16px; padding:22px 26px; margin-top:36px; font-size:0.9rem; color:var(--text-1); }
+  .boundary-note b{ color:var(--text-0); }
+
+  .cta-band{ background:linear-gradient(135deg,var(--bg-2),var(--bg-1)); border:1px solid var(--line); border-radius:24px; padding:52px 44px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 26px; }
+  footer{ padding:32px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+
+  @media (max-width:860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .split{ grid-template-columns:1fr; }
+    .process{ grid-template-columns:1fr; }
+    .features{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion: reduce){ .row, .disclaimer, .confirm-badge{ animation:none; opacity:1; transform:none; } .eyebrow .dot{ animation:none; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">دستیار<span>پذیرش‌حقوقی</span></div>
+    <a class="cta" href="#contact">دریافت دمو رایگان</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> فعال ۲۴ ساعته روی تلگرام</div>
+      <h1>موکل نیمه‌شب پیام می‌ده،<br><em>وکیل صبح جواب می‌ده — دیر شده.</em></h1>
+      <p class="lead">دستیاری که نوع کلی پرونده رو می‌فهمه، هزینه‌ی مشاوره‌ی اولیه رو می‌گه، وقت مشاوره ثبت می‌کنه، و برای موارد فوری بلافاصله شما رو خبر می‌کنه — بدون این‌که هرگز جای شما نظر حقوقی بده.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">می‌خوام برای دفترم بسازینش</a>
+        <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+      </div>
+    </div>
+
+    <div class="intakebox">
+      <div class="head">فرم پذیرش اولیه موکل</div>
+      <div class="row" style="animation-delay:.2s"><span class="k">نوع پرونده</span><span class="v">قراردادی - تجاری</span></div>
+      <div class="row" style="animation-delay:.6s"><span class="k">هزینه مشاوره اولیه</span><span class="v">۱٬۵۰۰٬۰۰۰ تومان</span></div>
+      <div class="row" style="animation-delay:1s"><span class="k">وقت پیشنهادی</span><span class="v">چهارشنبه، ۱۱:۰۰</span></div>
+      <div class="disclaimer">⚠️ این گفتگو صرفاً پذیرش اولیه است و جایگزین مشاوره‌ی حقوقی وکیل نیست.</div>
+      <div class="confirm-badge">✓ وقت مشاوره ثبت شد</div>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker">چالش واقعی</div>
+    <h2>پیام بی‌پاسخ، یعنی موکلی که به دفتر بعدی مراجعه می‌کنه</h2>
+    <p class="section-lead">در تصمیم به انتخاب وکیل، سرعت پاسخ‌گویی اولیه نقش مهمی داره.</p>
+    <div class="split">
+      <div class="card problem">
+        <h3>بدون دستیار پذیرش</h3>
+        <ul>
+          <li>پیام‌های خارج از ساعت کاری، فردا جواب داده می‌شن</li>
+          <li>هماهنگی وقت مشاوره، رفت‌وبرگشت پیام زیادی داره</li>
+          <li>موارد فوری گاهی وسط پیام‌های عادی گم می‌شن</li>
+          <li>هیچ آرشیو منظمی از تماس‌های اولیه نیست</li>
+        </ul>
+      </div>
+      <div class="card solution">
+        <h3>با دستیار پذیرش هوشمند</h3>
+        <ul>
+          <li>پاسخ فوری، هر ساعت از شبانه‌روز</li>
+          <li>ثبت خودکار وقت مشاوره در تقویم شما</li>
+          <li>تشخیص و هشدار فوری برای موارد اضطراری</li>
+          <li>آرشیو کامل تماس‌های اولیه برای پیگیری بهتر</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">فرآیند کار</div>
+    <h2>از اولین پیام تا نشستن پشت میز مشاوره</h2>
+    <p class="section-lead">سه مرحله‌ای که هر موکل طی می‌کنه.</p>
+    <div class="process">
+      <div class="step"><span class="num">۰۱</span><h3>نوع پرونده رو می‌فهمه</h3><p>خانواده، ملکی، کیفری، قراردادی — دسته‌بندی کلی، نه تحلیل حقوقی.</p></div>
+      <div class="step"><span class="num">۰۲</span><h3>اطلاعات می‌ده</h3><p>حوزه‌ی تخصصی و هزینه‌ی مشاوره‌ی اولیه رو از روی خدمات واقعی دفتر می‌گه.</p></div>
+      <div class="step"><span class="num">۰۳</span><h3>وقت هماهنگ می‌کنه</h3><p>مشاوره رو در تقویم شما ثبت و برای موارد فوری بلافاصله خبر می‌ده.</p></div>
+    </div>
+    <div class="boundary-note">
+      <b>حد و مرز مهم:</b> این دستیار هرگز مشاوره‌ی حقوقی، تحلیل پرونده یا پیش‌بینی نتیجه‌ی دادگاه نمی‌ده. نقشش فقط پذیرش و هماهنگیه — هر سوال حقوقی مستقیم به خود شما ارجاع می‌شه.
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">امکانات</div>
+    <h2>ساخته‌شده برای گردش کار واقعی یک دفتر وکالت</h2>
+    <div class="features">
+      <div class="feat"><div class="icon">📋</div><h3>دسته‌بندی اولیه پرونده</h3><p>بدون تحلیل حقوقی، فقط شناسایی نوع کلی موضوع.</p></div>
+      <div class="feat"><div class="icon">📅</div><h3>رزرو خودکار مشاوره</h3><p>مستقیم در تقویم شما، بدون هماهنگی دستی.</p></div>
+      <div class="feat"><div class="icon">🚨</div><h3>تشخیص موارد فوری</h3><p>هشدار آنی برای بازداشت، مهلت قانونی و موارد اضطراری.</p></div>
+      <div class="feat"><div class="icon">💬</div><h3>پاسخ به سوالات اداری</h3><p>هزینه‌ی مشاوره، مدارک لازم، ساعات کاری دفتر.</p></div>
+      <div class="feat"><div class="icon">🔒</div><h3>بدون نظر حقوقی خودکار</h3><p>هر جزئیات پرونده مستقیم به خود شما می‌رسه.</p></div>
+      <div class="feat"><div class="icon">📊</div><h3>آرشیو کامل موکلان</h3><p>هیچ تماس اولیه‌ای گم نمی‌شه.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>بیایید یکی برای دفتر شما بسازیم</h2>
+      <p>یک دمو کوتاه با حوزه‌های تخصصی واقعی خودتون آماده می‌کنم تا خودتون ببینید چطور کار می‌کنه.</p>
+      <a class="btn-primary" href="#">پیام در تلگرام</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">ساخته‌شده با n8n و هوش مصنوعی — دستیار پذیرش هوشمند دفتر وکالت</div></footer>
+
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>

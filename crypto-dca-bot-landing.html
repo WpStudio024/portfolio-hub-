@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ربات خرید پله‌ای خودکار ارز دیجیتال (DCA)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+  @font-face{ font-family:'Vazirmatn'; src:url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn[wght].woff2') format('woff2-variations'); font-weight:100 900; }
+  :root{ --bg-0:#0F1420; --bg-1:#171E2E; --bg-2:#1F2838; --gold:#D4AF6A; --teal:#4FB8A6; --text-0:#F0EFEA; --text-1:#8B92A5; --line:rgba(240,239,234,0.09); }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Vazirmatn',Tahoma,sans-serif; background:var(--bg-0); color:var(--text-0); line-height:1.75; overflow-x:hidden; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+  nav{ position:sticky; top:0; z-index:50; background:rgba(15,20,32,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .logo{ font-weight:800; font-size:1.1rem; } .logo span{ color:var(--gold); }
+  nav a.cta{ background:var(--gold); color:#1C1608; font-weight:700; padding:10px 22px; border-radius:100px; text-decoration:none; font-size:0.9rem; }
+  .hero{ padding:92px 0 68px; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--teal); font-weight:700; border:1px solid rgba(79,184,166,0.3); background:rgba(79,184,166,0.08); padding:6px 14px; border-radius:100px; margin-bottom:22px; }
+  h1{ font-size:clamp(2.1rem,4.2vw,3.3rem); font-weight:800; line-height:1.34; letter-spacing:-0.01em; margin-bottom:22px; }
+  h1 em{ font-style:normal; color:var(--gold); }
+  .hero p.lead{ font-size:1.08rem; color:var(--text-1); max-width:520px; margin-bottom:32px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{ background:var(--gold); color:#1C1608; font-weight:800; text-decoration:none; padding:15px 30px; border-radius:100px; font-size:0.98rem; }
+  .btn-ghost{ color:var(--text-0); text-decoration:none; font-weight:600; padding:15px 26px; border:1px solid var(--line); border-radius:100px; font-size:0.98rem; }
+  .schedbox{ background:var(--bg-1); border:1px solid var(--line); border-radius:22px; padding:26px; box-shadow:0 30px 60px rgba(0,0,0,0.45); }
+  .week-row{ display:flex; justify-content:space-between; gap:6px; margin-bottom:20px; }
+  .day{ flex:1; text-align:center; font-size:0.7rem; color:var(--text-1); padding:8px 0; border-radius:8px; background:var(--bg-2); }
+  .day.active{ background:rgba(212,175,106,0.16); color:var(--gold); font-weight:700; border:1px solid rgba(212,175,106,0.35); }
+  .row{ display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px dashed var(--line); font-size:0.88rem; }
+  .row:last-of-type{ border-bottom:none; }
+  .row .k{ color:var(--text-1); } .row .v{ font-weight:700; }
+  .confirm{ margin-top:14px; text-align:center; background:rgba(79,184,166,0.1); color:var(--teal); font-weight:700; font-size:0.84rem; padding:10px; border-radius:12px; }
+  section{ padding:82px 0; border-top:1px solid var(--line); }
+  .kicker{ font-size:0.82rem; font-weight:700; color:var(--gold); margin-bottom:12px; }
+  h2{ font-size:clamp(1.55rem,2.8vw,2.15rem); font-weight:800; margin-bottom:16px; letter-spacing:-0.01em; }
+  .section-lead{ color:var(--text-1); max-width:600px; margin-bottom:46px; }
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .card{ background:var(--bg-1); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .card h3{ font-size:1rem; margin-bottom:14px; }
+  .card.problem h3{ color:#D98A6B; } .card.solution h3{ color:var(--teal); }
+  .card ul{ list-style:none; display:flex; flex-direction:column; gap:12px; color:var(--text-1); font-size:0.92rem; }
+  .card li{ padding-right:20px; position:relative; }
+  .card.problem li::before{ content:'✕'; position:absolute; right:0; color:#D98A6B; font-size:0.76rem; top:3px; }
+  .card.solution li::before{ content:'✓'; position:absolute; right:0; color:var(--teal); font-size:0.76rem; top:3px; }
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .feat{ background:var(--bg-1); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .feat .icon{ width:36px; height:36px; border-radius:9px; background:rgba(212,175,106,0.13); display:flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  .feat h3{ font-size:0.94rem; margin-bottom:8px; } .feat p{ color:var(--text-1); font-size:0.85rem; }
+  .disclaimer{ background:var(--bg-2); border:1px solid rgba(212,175,106,0.2); border-radius:16px; padding:20px 24px; margin-top:36px; font-size:0.86rem; color:var(--text-1); }
+  .disclaimer b{ color:var(--text-0); }
+  .cta-band{ background:linear-gradient(135deg,var(--bg-2),var(--bg-1)); border:1px solid var(--line); border-radius:24px; padding:52px 44px; text-align:center; }
+  .cta-band p{ color:var(--text-1); max-width:460px; margin:0 auto 26px; }
+  footer{ padding:32px 0; text-align:center; color:var(--text-1); font-size:0.85rem; border-top:1px solid var(--line); }
+  @media (max-width:860px){ .hero-grid,.split,.features{ grid-template-columns:1fr; } }
+</style>
+
+<style>
+  .n8nova-bar{
+    background:#12141A; border-top:1px solid rgba(255,255,255,0.08);
+    padding:34px 20px; text-align:center; font-family:'Vazirmatn',Tahoma,sans-serif;
+    direction:rtl;
+  }
+  .n8nova-bar .n8nova-brand{ font-size:1.15rem; font-weight:800; color:#F2F2EE; margin-bottom:4px; }
+  .n8nova-bar .n8nova-brand span{ color:#E8B554; }
+  .n8nova-bar .n8nova-tag{ color:#8B93A0; font-size:0.82rem; margin-bottom:16px; }
+  .n8nova-bar .n8nova-contacts{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .n8nova-bar .n8nova-item{
+    display:inline-flex; align-items:center; gap:7px; color:#F2F2EE; text-decoration:none;
+    font-size:0.85rem; background:#1C1F27; border:1px solid rgba(255,255,255,0.1);
+    padding:9px 18px; border-radius:100px; transition:.15s;
+  }
+  .n8nova-bar .n8nova-item:hover{ border-color:#E8B554; color:#E8B554; }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo">DCA<span>خودکار</span></div><a class="cta" href="#contact">دریافت دمو رایگان</a></div></nav>
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">اجرای خودکار هفتگی</div>
+    <h1>خرید منظم،<br><em>بدون احساسات و بدون فراموشی.</em></h1>
+    <p class="lead">استراتژی سرمایه‌گذاری پله‌ای (DCA) رو کاملاً خودکار می‌کنه — هر هفته، مبلغ ثابتی که خودتون تعیین می‌کنید، بدون نیاز به یادآوری یا تصمیم لحظه‌ای.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#contact">می‌خوام برام راه‌اندازیش کنید</a>
+      <a class="btn-ghost" href="#how">ببینم چطور کار می‌کنه ↓</a>
+    </div>
+  </div>
+  <div class="schedbox">
+    <div class="week-row">
+      <div class="day">ش</div><div class="day active">ی</div><div class="day">د</div><div class="day">س</div><div class="day">چ</div><div class="day">پ</div><div class="day">ج</div>
+    </div>
+    <div class="row"><span class="k">ارز</span><span class="v">BTC</span></div>
+    <div class="row"><span class="k">مبلغ هفتگی</span><span class="v">۵۰ دلار</span></div>
+    <div class="row"><span class="k">اجرا</span><span class="v">هر دوشنبه، ۱۰:۰۰</span></div>
+    <div class="confirm">✅ خرید این هفته انجام شد و در دفتر ثبت شد</div>
+  </div>
+</div></header>
+<section id="problem"><div class="wrap">
+  <div class="kicker">چالش واقعی</div>
+  <h2>خرید دستی، یعنی گاهی یادت می‌ره یا احساسی تصمیم می‌گیری</h2>
+  <p class="section-lead">استراتژی DCA فقط وقتی جواب می‌ده که واقعاً منظم اجرا بشه — نه وقتی بازار ترسناکه یا وقتی یادت رفته.</p>
+  <div class="split">
+    <div class="card problem"><h3>بدون اجرای خودکار</h3><ul>
+      <li>بعضی هفته‌ها فراموش می‌شه</li>
+      <li>تصمیم خرید تحت‌تاثیر هیجان بازار قرار می‌گیره</li>
+      <li>ثبت دستی خریدها برای محاسبه‌ی قیمت میانگین، وقت‌گیره</li>
+    </ul></div>
+    <div class="card solution"><h3>با ربات DCA</h3><ul>
+      <li>هر هفته، دقیقاً سر ساعت، بدون استثنا اجرا می‌شه</li>
+      <li>بدون دخالت احساسات یا اخبار لحظه‌ای</li>
+      <li>ثبت خودکار قیمت میانگین برای هر خرید</li>
+    </ul></div>
+  </div>
+</div></section>
+<section id="how"><div class="wrap">
+  <div class="kicker">امکانات</div>
+  <h2>ساده، منظم و کاملاً شفاف</h2>
+  <div class="features">
+    <div class="feat"><div class="icon">⏰</div><h3>زمان‌بندی ثابت</h3><p>روز و ساعت دلخواه خودتون رو تعیین می‌کنید.</p></div>
+    <div class="feat"><div class="icon">💰</div><h3>مبلغ قابل تنظیم</h3><p>هر مبلغی که راحتید، هر هفته همون مقدار.</p></div>
+    <div class="feat"><div class="icon">📊</div><h3>ثبت خودکار</h3><p>قیمت میانگین و تاریخچه‌ی کامل خریدها.</p></div>
+    <div class="feat"><div class="icon">✅</div><h3>تاییدیه‌ی فوری</h3><p>بعد از هر خرید، فوری در تلگرام مطلع می‌شید.</p></div>
+    <div class="feat"><div class="icon">🔒</div><h3>دسترسی محدود</h3><p>فقط با API Key با دسترسی معامله، بدون دسترسی برداشت.</p></div>
+    <div class="feat"><div class="icon">🧩</div><h3>قابل تنظیم برای هر ارز</h3><p>نه فقط بیت‌کوین، هر ارزی که پشتیبانی بشه.</p></div>
+  </div>
+  <div class="disclaimer"><b>یادآوری مهم:</b> این ابزار فقط اجرای خودکار یک استراتژی مشخص (که خودتون تعیین می‌کنید) رو انجام می‌ده. هیچ تضمینی برای سود وجود نداره و تصمیم سرمایه‌گذاری کاملاً بر عهده‌ی خودتونه.</div>
+</div></section>
+<section id="contact"><div class="wrap"><div class="cta-band">
+  <h2>می‌خواید براتون راه‌اندازی کنیم؟</h2>
+  <p>یک نسخه‌ی اختصاصی با ارز و مبلغ دلخواه خودتون آماده می‌کنیم.</p>
+  <a class="btn-primary" href="#">پیام در تلگرام</a>
+</div></div></section>
+<footer><div class="wrap">ساخته‌شده با n8n — ربات خرید پله‌ای خودکار</div></footer>
+
+<div class="n8nova-bar">
+  <div class="n8nova-brand">n8<span>nova</span></div>
+  <div class="n8nova-tag">اتوماسیون هوش مصنوعی برای کسب‌وکار شما</div>
+  <div class="n8nova-contacts">
+    <a class="n8nova-item" href="tel:+989981931040">📞 09981931040</a>
+    <a class="n8nova-item" href="https://t.me/N8N_PERSIAN" target="_blank">✈️ تلگرام</a>
+    <a class="n8nova-item" href="https://instagram.com/n8n_persian" target="_blank">📷 اینستاگرام</a>
+  </div>
+</div>
+</body>
+</html>
